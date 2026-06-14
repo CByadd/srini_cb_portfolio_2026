@@ -1,0 +1,370 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CINEMATIC ANIMATION SYSTEM — Red & Black Cyberpunk
+   Particle Dispersion · Generative Noise · Cyber Minimalism · Kinetic Type
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Film Grain (Generative Noise) ───────────────────────────────────────── */
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, 1%); }
+  30% { transform: translate(-1%, 3%); }
+  40% { transform: translate(2%, -2%); }
+  50% { transform: translate(-3%, 1%); }
+  60% { transform: translate(1%, -1%); }
+  70% { transform: translate(-2%, 2%); }
+  80% { transform: translate(3%, -3%); }
+  90% { transform: translate(-1%, 2%); }
+}
+
+/* ── Glow Pulse ──────────────────────────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* ── Border Rotation ─────────────────────────────────────────────────────── */
+@keyframes border-rotate {
+  0% { --border-angle: 0deg; }
+  100% { --border-angle: 360deg; }
+}
+
+/* ── Scanline ────────────────────────────────────────────────────────────── */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ── Shimmer (Holographic) ───────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Float ───────────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.02); }
+}
+
+/* ── Breathe ─────────────────────────────────────────────────────────────── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.05); }
+}
+
+/* ── Dot Pulse (RED) ─────────────────────────────────────────────────────── */
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(239, 68, 68, 0.6), 0 0 12px rgba(239, 68, 68, 0.3); }
+  50% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.9), 0 0 24px rgba(239, 68, 68, 0.5); }
+}
+
+/* ── Glitch ───────────────────────────────────────────────────────────────── */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 2px); }
+  40% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+  60% { clip-path: inset(40% 0 30% 0); transform: translate(-2px, 1px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(50% 0 20% 0); transform: translate(3px, -2px); }
+  40% { clip-path: inset(10% 0 60% 0); transform: translate(-3px, 1px); }
+  60% { clip-path: inset(70% 0 5% 0); transform: translate(2px, -1px); }
+  80% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 2px); }
+}
+
+/* ── Text Reveal ─────────────────────────────────────────────────────────── */
+@keyframes text-reveal {
+  0% { width: 100%; }
+  100% { width: 0%; }
+}
+
+/* ── Noise Flicker ───────────────────────────────────────────────────────── */
+@keyframes noise-flicker {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+}
+
+/* ── Line Extend ─────────────────────────────────────────────────────────── */
+@keyframes line-extend {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+/* ── Particle Disperse ───────────────────────────────────────────────────── */
+@keyframes particle-disperse {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  100% { transform: translate(var(--dx, 30px), var(--dy, -20px)) scale(0); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — RED ACCENT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Neon text glow — RED */
+.neon-text {
+  text-shadow:
+    0 0 7px rgba(239, 68, 68, 0.6),
+    0 0 20px rgba(239, 68, 68, 0.3),
+    0 0 42px rgba(239, 68, 68, 0.1);
+}
+
+.neon-text-subtle {
+  text-shadow:
+    0 0 5px rgba(239, 68, 68, 0.35),
+    0 0 15px rgba(239, 68, 68, 0.12);
+}
+
+/* Glassmorphism card — deepened for red/black */
+.glass-card {
+  background: rgba(8, 8, 8, 0.6);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.03),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.glass-card:hover {
+  border-color: rgba(239, 68, 68, 0.1);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(239, 68, 68, 0.03),
+    inset 0 1px 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Cyber border — RED rotating gradient */
+.cyber-border {
+  position: relative;
+}
+
+.cyber-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    transparent 40%,
+    rgba(239, 68, 68, 0.35) 50%,
+    transparent 60%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+  animation: border-rotate 4s linear infinite;
+}
+
+/* Magnetic button — RED */
+.magnetic-btn {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.magnetic-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, transparent 70%);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.magnetic-btn:hover::after {
+  opacity: 1;
+}
+
+/* Corner accents — RED */
+.corner-accents {
+  position: relative;
+}
+
+.corner-accents::before,
+.corner-accents::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(239, 68, 68, 0.2);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.corner-accents::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.corner-accents::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.corner-accents:hover::before,
+.corner-accents:hover::after {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLITCH TEXT SYSTEM
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glitch-text::before {
+  color: var(--accent);
+  animation: glitch-1 3s infinite linear alternate-reverse;
+  opacity: 0.6;
+}
+
+.glitch-text::after {
+  color: #ff6b6b;
+  animation: glitch-2 2.5s infinite linear alternate-reverse;
+  opacity: 0.4;
+}
+
+/* Text reveal mask */
+.text-reveal-mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.text-reveal-mask::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  animation: text-reveal 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: var(--reveal-delay, 0s);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GENERATIVE NOISE ART OVERLAYS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Film grain overlay — enhanced */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  animation: grain-shift 0.4s steps(10) infinite;
+  mix-blend-mode: overlay;
+}
+
+/* Cinematic vignette — deeper */
+.cinematic-vignette {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 50%,
+    transparent 35%,
+    rgba(0, 0, 0, 0.4) 70%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* Scan lines — subtle */
+.scan-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  opacity: 0.5;
+}
+
+/* Noise texture overlay — generative art layer */
+.noise-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.4' numOctaves='3' result='noise'/%3E%3CfeColorMatrix type='saturate' values='0' in='noise'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  mix-blend-mode: soft-light;
+  animation: noise-flicker 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CYBER MINIMALISM UTILITIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Thin red separator */
+.cyber-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.15), transparent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.05);
+}
+
+/* Status indicator */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent), 0 0 15px rgba(var(--accent-rgb), 0.3);
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+
+/* Mono label */
+.cyber-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CINEMATIC DESIGN SYSTEM — Deep Red & Black Cyberpunk
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Primary palette — RED & BLACK */
+  --accent: #ff003c;
+  --accent-rgb: 255, 0, 60;
+  --accent-bright: #ff3366;
+  --accent-bright-rgb: 255, 51, 102;
+  --accent-dark: #cc0030;
+  --accent-dark-rgb: 204, 0, 48;
+  --secondary: #990024;
+  --secondary-rgb: 153, 0, 36;
+  --surface: #050505;
+  --surface-elevated: #0a0a0a;
+  --surface-glass: rgba(8, 8, 8, 0.65);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Glow tokens */
+  --glow-sm: 0 0 8px rgba(var(--accent-rgb), 0.4);
+  --glow-md: 0 0 20px rgba(var(--accent-rgb), 0.3), 0 0 60px rgba(var(--accent-rgb), 0.1);
+  --glow-lg: 0 0 30px rgba(var(--accent-rgb), 0.4), 0 0 80px rgba(var(--accent-rgb), 0.15), 0 0 120px rgba(var(--accent-rgb), 0.05);
+}
+
+@theme {
+  --color-red-500: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-color: rgba(var(--accent-rgb), 0.3) #000000;
+  scrollbar-width: thin;
+  background-color: #000;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+}
+
+body {
+  background-color: #000;
+  margin: 0;
+  padding: 0;
+  color: #ffffff;
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PREMIUM SCROLLBAR
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LENIS SMOOTH SCROLLING
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Section defaults removed — individual sections handle their own height */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY OVERRIDES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.font-mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.3);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(var(--accent-rgb), 0.3);
+  color: #fff;
+}

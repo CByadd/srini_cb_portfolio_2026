@@ -1,0 +1,247 @@
+{
+  "skillCategories": [
+    {
+      "title": "Stack Development",
+      "icon": "Globe",
+      "skills": [
+        { "name": "React / Next.js", "level": "EXPERT", "hex": "0xFA", "port": "80" },
+        { "name": "Node.js / Express", "level": "SENIOR", "hex": "0xE9", "port": "3000" },
+        { "name": "Tailwind / Vanilla CSS", "level": "ADVANCED", "hex": "0xD8", "port": "443" },
+        { "name": "RESTful & GraphQL APIs", "level": "SENIOR", "hex": "0xC7", "port": "8080" }
+      ]
+    },
+    {
+      "title": "App Development",
+      "icon": "Smartphone",
+      "skills": [
+        { "name": "Android Java / Kotlin", "level": "EXPERT", "hex": "0xB6", "port": "5554" },
+        { "name": "React Native Systems", "level": "ADVANCED", "hex": "0xA5", "port": "8081" },
+        { "name": "Flutter Applications", "level": "SENIOR", "hex": "0x94", "port": "5000" },
+        { "name": "Mobile UX Physics", "level": "ADVANCED", "hex": "0x83", "port": "9000" }
+      ]
+    },
+    {
+      "title": "Desktop & Systems",
+      "icon": "Monitor",
+      "skills": [
+        { "name": "C++ Native Desktop Apps", "level": "EXPERT", "hex": "0x72", "port": "6000" },
+        { "name": "Win32 / Core Graphics", "level": "ADVANCED", "hex": "0x61", "port": "6100" },
+        { "name": "Memory Optimization", "level": "SENIOR", "hex": "0x50", "port": "6200" }
+      ]
+    },
+    {
+      "title": "Animation & 3D",
+      "icon": "Sparkles",
+      "skills": [
+        { "name": "Blender 3D Animation", "level": "EXPERT", "hex": "0x4F", "port": "3000" },
+        { "name": "Autodesk Maya", "level": "EXPERT", "hex": "0x3E", "port": "8080" },
+        { "name": "After Effects / Motion Graphics", "level": "ADVANCED", "hex": "0x2D", "port": "443" },
+        { "name": "SaaS Motion Graphics", "level": "ADVANCED", "hex": "0x1C", "port": "80" }
+      ]
+    },
+    {
+      "title": "DevOps & Security",
+      "icon": "Terminal",
+      "skills": [
+        { "name": "DevOps (Azure / AWS)", "level": "SENIOR", "hex": "0x3C", "port": "8443" },
+        { "name": "Linux (Ubuntu / Kali)", "level": "EXPERT", "hex": "0x2B", "port": "22" },
+        { "name": "Website Pentesting", "level": "EXPERT", "hex": "0x1A", "port": "80" }
+      ]
+    }
+  ],
+  "projects": [
+   {
+  "num": "01",
+  "title": "Local Cloud Platform",
+  "colorType": "accent",
+  "pages": [
+    {
+      "type": "overview",
+      "subtitle": "Self-Hosted Vercel Alternative",
+      "desc": "A lightweight, open-source Vercel alternative built for local workstations and VPS environments. It automates Git repository cloning, dependency resolution, production builds, and process daemonization, allowing developers to run their entire application catalog under custom domains on a single server.",
+      "tags": ["React.js", "TypeScript", "Fastify", "PM2", "Socket.io", "Tauri"],
+      "year": "2026",
+      "role": "Lead Architect"
+    },
+    {
+      "type": "feature",
+      "subtitle": "VPS-Ready Routing & Live Telemetry",
+      "desc": "Engineered an automated deployment engine with dynamic port allocation and an integrated reverse proxy for wildcard subdomain routing on local machines or public VPS servers. Features real-time multi-channel WebSocket streaming for system telemetry, build outputs, and PM2 process controls.",
+      "tags": ["http-proxy", "PM2 Cluster API", "WebSockets", "Node.js", "Linux/VPS Deployment"]
+    }
+  ]
+},
+
+    {
+      "num": "02",
+      "title": "Quantum Portfolio",
+      "colorType": "cyan",
+      "pages": [
+        {
+          "type": "overview",
+          "subtitle": "Creative Web Experience",
+          "desc": "An award-worthy interactive portfolio featuring particle physics simulations, 3D camera movements, and cinematic scroll-driven storytelling with WebGL layers.",
+          "tags": ["Three.js", "GSAP", "React", "Shaders"],
+          "year": "2025",
+          "role": "Full Stack + Creative"
+        },
+        {
+          "type": "feature",
+          "subtitle": "WebGL & Shaders",
+          "desc": "Custom GLSL shaders process millions of particles on the GPU at 60fps, perfectly synced with GSAP scroll narratives.",
+          "tags": ["WebGL", "GLSL", "GPU Computing"]
+        }
+      ]
+    },
+    {
+      "num": "03",
+      "title": "CryptoVault",
+      "colorType": "accent",
+      "pages": [
+        {
+          "type": "overview",
+          "subtitle": "Fintech Application",
+          "desc": "A secure cryptocurrency wallet and trading platform with real-time market data, multi-chain support, and institutional-grade security architecture.",
+          "tags": ["Next.js", "TypeScript", "Blockchain", "Chart.js"],
+          "year": "2025",
+          "role": "Frontend Architect"
+        }
+      ]
+    },
+    {
+      "num": "04",
+      "title": "Neural Studio",
+      "colorType": "cyan",
+      "pages": [
+        {
+          "type": "overview",
+          "subtitle": "Creative Tool",
+          "desc": "An AI-powered design tool that generates UI components, animations, and visual assets through natural language prompts with real-time preview.",
+          "tags": ["React", "Python", "TensorFlow", "Canvas API"],
+          "year": "2024",
+          "role": "Full Stack Developer"
+        },
+        {
+          "type": "feature",
+          "subtitle": "Generative UI Engine",
+          "desc": "A dynamic rendering engine that parses natural language directly into interactive React components on the canvas.",
+          "tags": ["TensorFlow", "AST Parsing", "React"]
+        }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "year": "2023",
+      "title": "Junior Developer",
+      "company": "StartupGrid",
+      "desc": "Built and shipped multiple MVPs across fintech, healthtech, and e-commerce sectors. Rapid prototyping and iterative development in fast-paced startup environments.",
+      "tags": ["React", "Firebase", "Tailwind", "REST APIs"],
+      "colorType": "cyan"
+    },
+    {
+      "year": "2024",
+      "title": "Full Stack Developer",
+      "company": "CloudSync Inc.",
+      "desc": "Developed scalable microservices and responsive frontends for a cloud infrastructure management platform serving thousands of enterprise clients.",
+      "tags": ["Next.js", "Node.js", "PostgreSQL", "Docker"],
+      "colorType": "accent"
+    },
+    {
+      "year": "2025",
+      "title": "Creative Developer",
+      "company": "Pixel Forge Studio",
+      "desc": "Crafted award-winning interactive web experiences with physics-based animations, 3D environments, and cinematic scroll-driven narratives for premium brands.",
+      "tags": ["Three.js", "GSAP", "WebGL", "Framer Motion"],
+      "colorType": "cyan"
+    },
+    {
+      "year": "2026 — Present",
+      "title": "Senior Frontend Engineer",
+      "company": "NovaTech Labs",
+      "desc": "Leading the frontend architecture for an AI-powered SaaS platform. Building real-time dashboards, interactive data visualizations, and enterprise-grade component libraries.",
+      "tags": ["React", "TypeScript", "D3.js", "GraphQL"],
+      "colorType": "accent"
+    }
+  ],
+  "services": [
+    {
+      "num": "01",
+      "iconName": "Monitor",
+      "title": "Web Development",
+      "desc": "Building high-performance, scalable web applications with modern frameworks and clean architecture. From single-page apps to full-stack platforms.",
+      "features": ["React / Next.js", "Full-Stack APIs", "Performance Optimization", "Responsive Design"],
+      "colorType": "accent"
+    },
+    {
+      "num": "02",
+      "iconName": "Sparkles",
+      "title": "Creative Animation",
+      "desc": "Designing fluid, physics-based animations and interactive experiences that captivate users and elevate digital products to award-winning standards.",
+      "features": ["GSAP / Framer Motion", "WebGL / Three.js", "Scroll Narratives", "Micro-Interactions"],
+      "colorType": "cyan"
+    },
+    {
+      "num": "03",
+      "iconName": "Palette",
+      "title": "UI/UX Design",
+      "desc": "Crafting intuitive, aesthetically refined interfaces that merge pixel-perfect design fidelity with seamless user journeys and interaction patterns.",
+      "features": ["Figma Prototyping", "Design Systems", "User Research", "Brand Identity"],
+      "colorType": "accent"
+    },
+    {
+      "num": "04",
+      "iconName": "Smartphone",
+      "title": "Mobile Experience",
+      "desc": "Developing cross-platform mobile experiences with native-like performance, adaptive layouts, and touch-optimized interactions.",
+      "features": ["React Native", "PWA", "Adaptive UI", "Touch Gestures"],
+      "colorType": "cyan"
+    },
+    {
+      "num": "05",
+      "iconName": "Rocket",
+      "title": "Technical Consulting",
+      "desc": "Providing strategic technical guidance on architecture decisions, performance auditing, code quality, and technology stack selection.",
+      "features": ["Architecture Review", "Code Audits", "Stack Selection", "Team Mentoring"],
+      "colorType": "accent"
+    },
+    {
+      "num": "06",
+      "iconName": "Code2",
+      "title": "API Development",
+      "desc": "Designing and building robust, well-documented APIs with clean interfaces, proper authentication, and enterprise-grade reliability.",
+      "features": ["RESTful / GraphQL", "Authentication", "Documentation", "Microservices"],
+      "colorType": "cyan"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Alex Chen",
+      "role": "CTO, NovaTech Labs",
+      "text": "Exceptional attention to detail and a deep understanding of interactive design. The animations and transitions elevated our platform to a completely new level of polish.",
+      "rating": 5,
+      "colorType": "accent"
+    },
+    {
+      "name": "Sara Mitchell",
+      "role": "Product Lead, PixelForge",
+      "text": "Working with this caliber of frontend engineering is rare. Every interaction, every transition, every pixel felt intentional and premium. Truly award-worthy work.",
+      "rating": 5,
+      "colorType": "cyan"
+    },
+    {
+      "name": "James Park",
+      "role": "Founder, CloudSync",
+      "text": "Delivered a complete platform rebuild ahead of schedule with incredible performance optimizations. The codebase is clean, scalable, and beautifully structured.",
+      "rating": 5,
+      "colorType": "accent"
+    },
+    {
+      "name": "Luna Rivera",
+      "role": "Design Director, StartupGrid",
+      "text": "The perfect bridge between design and engineering. Translated complex Figma prototypes into pixel-perfect, interactive experiences with fluid motion and depth.",
+      "rating": 5,
+      "colorType": "cyan"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+import { useState, useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Experience from './components/Experience'
+import Services from './components/Services'
+import Testimonials from './components/Testimonials'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+import BackgroundCanvas from './components/BackgroundCanvas'
+import CinematicOverlay from './components/CinematicOverlay'
+import './App.css'
+
+gsap.registerPlugin(ScrollTrigger)
+
+// Force scroll to top before the page even unloads
+if (typeof window !== 'undefined') {
+  window.history.scrollRestoration = 'manual'
+  window.onbeforeunload = () => {
+    window.scrollTo(0, 0)
+  }
+}
+
+function App() {
+  const [loading, setLoading] = useState(true)
+
+  const containerRef = useRef(null)
+  const lineRef = useRef(null)
+  const boxRef = useRef(null)
+  const logoImgRef = useRef(null)
+  const logoTextRef = useRef(null)
+  const contentRef = useRef(null)
+
+  // Force scroll to top on reload and disable browser scroll restoration
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    // Double-check scroll position after a tiny delay in case browser tries to override
+    const timer = setTimeout(() => {
+      window.scrollTo(0, 0)
+    }, 50)
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Loading timeline and entrance
+  useEffect(() => {
+    // GSAP Setup
+    gsap.set(lineRef.current, { width: '0%', opacity: 1 })
+    gsap.set(boxRef.current, { scale: 0, opacity: 0, width: 0, height: 0 })
+    gsap.set(logoImgRef.current, { opacity: 0, y: 20, scale: 0.8 })
+    gsap.set(logoTextRef.current, { opacity: 0, y: 20 })
+    gsap.set(contentRef.current, { opacity: 0, scale: 0.96, y: 15 })
+
+    // Create a highly tuned loading timeline
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setLoading(false)
+      }
+    })
+
+    tl.to(lineRef.current, {
+      width: '100%',
+      duration: 1.5,
+      ease: 'power3.inOut'
+    })
+    .to(boxRef.current, {
+      scale: 1,
+      opacity: 1,
+      width: 340,
+      height: 240, // Slightly taller to fit logo and text nicely stacked
+      duration: 0.6,
+      ease: 'back.out(1.4)'
+    }, '-=0.15')
+    // Animate IN: Logo first, then text
+    .to([logoImgRef.current, logoTextRef.current], {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power3.out'
+    }, '-=0.2')
+    // Animate OUT: Text out first
+    .to(logoTextRef.current, {
+      opacity: 0,
+      y: 10,
+      duration: 0.4,
+      delay: 0.7, // Keep them both visible for a bit
+      ease: 'power2.in'
+    })
+    // Move logo to absolute center vertically since text is gone (visual polish)
+    .to(logoImgRef.current, {
+      y: 20, // Shifts down slightly to occupy the dead space left by the text
+      duration: 0.4,
+      ease: 'power2.inOut'
+    }, '<') // Runs at the same time the text fades out
+    // Then Logo out
+    .to(logoImgRef.current, {
+      opacity: 0,
+      scale: 0.5,
+      duration: 0.4,
+      delay: 0.3, // Keep the logo alone in the center for a brief moment
+      ease: 'power3.in'
+    })
+    // Finally, transition the box
+    .to(boxRef.current, {
+      width: '100vw',
+      height: '100vh',
+      borderRadius: '0px',
+      duration: 0.75,
+      ease: 'power4.inOut'
+    }, '-=0.1')
+    .to(containerRef.current, {
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power2.inOut'
+    })
+    .to(contentRef.current, {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      duration: 1.1,
+      ease: 'power3.out',
+      clearProps: 'transform'
+    }, '-=0.35')
+
+    return () => {
+      tl.kill()
+    }
+  }, [])
+
+  // Initialize Lenis smooth scroll after loading completes
+  useEffect(() => {
+    if (loading) return
+
+    // Ensure window is at top right before initializing Lenis
+    window.scrollTo(0, 0)
+
+    const lenis = new Lenis({
+      duration: 0.8,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Expo out for snappy resolution
+      wheelMultiplier: 1,
+      smoothWheel: true,
+      syncTouch: true,
+    })
+
+    // Force Lenis to absolute top immediately
+    lenis.scrollTo(0, { immediate: true })
+
+    lenis.on('scroll', ScrollTrigger.update)
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000)
+    })
+
+    gsap.ticker.lagSmoothing(0)
+    
+    // Refresh ScrollTrigger to recalculate pin positions based on current viewport
+    ScrollTrigger.refresh()
+
+    return () => {
+      lenis.destroy()
+      gsap.ticker.remove(lenis.raf)
+    }
+  }, [loading])
+
+  return (
+    <>
+      {/* ── Global cinematic background ─────────────────────────────── */}
+      <BackgroundCanvas />
+
+      {/* ── Cinematic overlays (grain, vignette, scan lines) ────────── */}
+      <CinematicOverlay />
+
+      {loading && (
+        <div
+          ref={containerRef}
+          className="fixed inset-0 z-[9999] bg-[#000] flex items-center justify-center overflow-hidden"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          {/* Loading line — neon red glow */}
+          <div
+            ref={lineRef}
+            className="absolute left-0 w-0 h-[2px]"
+            style={{
+              background: 'linear-gradient(90deg, transparent, #ff003c, transparent)',
+              boxShadow: '0 0 15px rgba(255,0,60,0.6), 0 0 40px rgba(255,0,60,0.2)',
+            }}
+          />
+
+          {/* Loading box */}
+          <div
+            ref={boxRef}
+            className="w-0 h-0 bg-black rounded-xl opacity-0 scale-0 flex flex-col items-center justify-center gap-5 overflow-hidden"
+            style={{
+              border: '1px solid rgba(255,0,60,0.1)',
+              boxShadow: 'inset 0 2px 4px rgba(255,0,60,0.05), inset 0 -2px 6px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,0,60,0.03)',
+            }}
+          >
+            {/* Logo Image */}
+            <img 
+              ref={logoImgRef}
+              src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1779979756/tas0rjthvcud4zyj8mwj.png" 
+              alt="logo" 
+              className="w-20 h-20 object-contain drop-shadow-2xl" 
+            />
+
+            {/* Logo Text */}
+            <div
+              ref={logoTextRef}
+              className="text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase text-center"
+              style={{
+                fontFamily: "'Space Grotesk', sans-serif",
+                background: 'linear-gradient(135deg, #ff003c, #ff3366)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                textShadow: 'none',
+                filter: 'drop-shadow(0 0 12px rgba(255,0,60,0.3))',
+              }}
+            >
+              CB PORTFOLIO
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div ref={contentRef} style={{ opacity: 0 }}>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Services />
+        <Testimonials />
+        <Contact />
+        <Footer />
+      </div>
+    </>
+  )
+}
+
+export default App
