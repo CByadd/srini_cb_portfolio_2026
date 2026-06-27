@@ -1,4 +1,6 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
+import ProjectModal from './ProjectModal'
+import { localCloudMarkdown } from '../data/localCloudArchitecture'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight } from 'lucide-react'
@@ -18,22 +20,47 @@ const CYAN_RGB   = '255, 51, 102'
 /* ── All pages shared between mobile + desktop ───────────────────────────── */
 const ALL_PAGES = [
   { type: 'cover', projectNum: null, color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: null },
-  { ...portfolioData.projects[0].pages[0], projectNum: '01', projectTitle: 'Local Cloud Platform', color: ACCENT, colorRgb: ACCENT_RGB,
+  { ...portfolioData.projects[0].pages[0], projectNum: '01', projectTitle: 'Local Cloud Platform', color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780244947/gnwjk6ijsitozzalv0os.png' },
+  { ...portfolioData.projects[0].pages[1], projectNum: '01', projectTitle: 'Local Cloud Platform', color: ACCENT, colorRgb: ACCENT_RGB,
     leftPageImage: ['https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780244947/rpod2ij0fz0ztyrsvz9d.png','https://res.cloudinary.com/dvmuf6jfj/image/upload/v1780244947/ssp0v3v7ww6zmgafzfxt.png'] },
-  { ...portfolioData.projects[0].pages[1], projectNum: '01', projectTitle: 'Local Cloud Platform', color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: localCloudImg },
-  { ...portfolioData.projects[1].pages[0], projectNum: '02', projectTitle: 'Quantum Portfolio',    color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: quantumPortfolioImg },
-  { ...portfolioData.projects[1].pages[1], projectNum: '02', projectTitle: 'Quantum Portfolio',    color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: quantumPortfolioImg },
-  { ...portfolioData.projects[2].pages[0], projectNum: '03', projectTitle: 'CryptoVault',          color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: cryptoVaultImg },
-  { ...portfolioData.projects[3].pages[0], projectNum: '04', projectTitle: 'Neural Studio',        color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: neuralStudioImg },
-  { ...portfolioData.projects[3].pages[1], projectNum: '04', projectTitle: 'Neural Studio',        color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: neuralStudioImg },
+  { ...portfolioData.projects[1].pages[0], projectNum: '02', projectTitle: 'Adscape CMS',    color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782546439/frltumhkpme8xmwpyaxn.png' },
+  { ...portfolioData.projects[1].pages[1], projectNum: '02', projectTitle: 'Adscape CMS',    color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782555685/d7mqyzwn4ssexsueyrw0.jpg' },
+  { ...portfolioData.projects[2].pages[0], projectNum: '03', projectTitle: 'Well2Day Player App', color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782546558/dqvrmavjbrck6c956z6h.png' },
+  { ...portfolioData.projects[3].pages[0], projectNum: '04', projectTitle: "Duffy's Furniture",        color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782547391/itasvlehjhdoaohjiqpv.png' },
+  { ...portfolioData.projects[3].pages[1], projectNum: '04', projectTitle: "Duffy's Furniture",        color: CYAN,   colorRgb: CYAN_RGB,   leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782547391/onuezjqnxs9agzo1efsp.png' },
+  { ...portfolioData.projects[4].pages[0], projectNum: '05', projectTitle: '3D Renders', color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782554715/mkfzuv5ces4udnfqkewa.png' },
+  { ...portfolioData.projects[4].pages[1], projectNum: '05', projectTitle: '3D Renders', color: ACCENT, colorRgb: ACCENT_RGB,
+    leftPageImage: ['https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782554716/gpfrjb0trzjvw0bmp8cj.png','https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782554901/rkevbvqv2a1mt5qqbdkx.png'] },
 ]
-const N = ALL_PAGES.length   // 8
+const N = ALL_PAGES.length
 
 export default function Projects() {
   const sectionRef     = useRef(null)
   const bookWrapperRef = useRef(null)   // desktop
   const pagesRef       = useRef([])     // desktop
   const mobilePgRefs   = useRef([])     // mobile
+  const dotsRef        = useRef([])     // mobile dots
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [activeProject, setActiveProject] = useState(null)
+
+  const handleProjectClick = (page) => {
+    if (page.projectNum && ['01', '02', '03', '04', '05'].includes(page.projectNum)) {
+      const projectPages = ALL_PAGES.filter(p => p.projectNum === page.projectNum)
+      const allImages = []
+      projectPages.forEach(p => {
+        if (p.leftPageImage) {
+          if (Array.isArray(p.leftPageImage)) {
+            allImages.push(...p.leftPageImage)
+          } else {
+            allImages.push(p.leftPageImage)
+          }
+        }
+      })
+      setActiveProject({ ...page, allImages })
+      setIsModalOpen(true)
+    }
+  }
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -53,6 +80,19 @@ export default function Projects() {
             end: `+=${N * 700}`,
             pin: true,
             scrub: 0.5,
+            onUpdate: (self) => {
+              const currIndex = Math.round(self.progress * (N - 1))
+              dotsRef.current.forEach((dot, i) => {
+                if (!dot) return
+                if (i === currIndex) {
+                  dot.style.width = '16px'
+                  dot.style.background = ACCENT
+                } else {
+                  dot.style.width = '5px'
+                  dot.style.background = 'rgba(255,255,255,0.1)'
+                }
+              })
+            }
           },
         })
 
@@ -158,7 +198,8 @@ export default function Projects() {
                 style={{ zIndex: N - i, transformStyle: 'preserve-3d', transform: 'rotateY(0deg)' }}
               >
                 <div
-                  className="absolute inset-0 rounded-2xl overflow-hidden flex flex-col"
+                  className="absolute inset-0 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:scale-[1.01] transition-all duration-300"
+                  onClick={() => page.projectNum && handleProjectClick(page)}
                   style={{
                     backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
                     transform: 'translateZ(1px)',
@@ -197,6 +238,10 @@ export default function Projects() {
                     <>
                       {/* Image top 40% — desktop-style indicators */}
                       <div className="shrink-0 relative overflow-hidden bg-zinc-950" style={{ height: '40%' }}>
+                        <div 
+                          className="absolute inset-0 z-20 cursor-pointer"
+                          onClick={() => handleProjectClick(page)}
+                        />
                         {page.leftPageImage && (
                           Array.isArray(page.leftPageImage) ? (
                             <div className="absolute inset-0 flex gap-1.5 p-2">
@@ -303,7 +348,7 @@ export default function Projects() {
         {/* Page dots */}
         <div className="flex items-center gap-1.5 mt-5">
           {ALL_PAGES.map((_, i) => (
-            <div key={i} className="rounded-full transition-all duration-300"
+            <div key={i} ref={el => dotsRef.current[i] = el} className="rounded-full transition-all duration-300"
               style={{ width: i === 0 ? '16px' : '5px', height: '5px', background: i === 0 ? ACCENT : 'rgba(255,255,255,0.1)' }} />
           ))}
         </div>
@@ -324,7 +369,9 @@ export default function Projects() {
                 style={{ zIndex: N - i, transformStyle: 'preserve-3d', transform: 'rotateY(0deg)', backfaceVisibility: 'visible' }}>
 
                 {/* PAGE FRONT */}
-                <div className="absolute inset-0 w-full h-full rounded-r-[28px] flex flex-col justify-between overflow-hidden"
+                <div 
+                  className="absolute inset-0 w-full h-full rounded-r-[28px] flex flex-col justify-between overflow-hidden cursor-pointer hover:shadow-[0_0_30px_rgba(255,0,60,0.15)] transition-shadow duration-500"
+                  onClick={() => page.projectNum && handleProjectClick(page)}
                   style={{ background: page.type === 'cover' ? '#0a0a0c' : 'rgba(17,17,19,1)', border: '1px solid rgba(255,255,255,0.04)', borderLeft: '4px solid rgba(255,255,255,0.02)', boxShadow: '-5px 0 20px rgba(0,0,0,0.5)', backfaceVisibility: 'hidden', transform: 'rotateY(0deg) translateZ(1px)' }}>
                   {page.type === 'cover' && (
                     <div className="w-full h-full p-12 flex flex-col items-center justify-center relative">
@@ -378,8 +425,13 @@ export default function Projects() {
                           <span key={tIdx} className="px-3 py-1 rounded border border-zinc-800 text-xs text-zinc-400 font-mono">{tag}</span>
                         ))}
                       </div>
-                      <div className="w-full flex justify-end">
-                        <span className="text-4xl font-black opacity-10" style={{ fontFamily: 'var(--font-display)', color: page.color }}>{page.projectNum}</span>
+                      <div className="flex justify-between items-end mt-2">
+                        <span className="text-5xl font-black leading-none tracking-tighter"
+                          style={{ fontFamily: 'var(--font-display)', WebkitTextStroke: `1px ${page.color}`, color: 'transparent', textShadow: `0 0 6px ${page.color}80`, opacity: 0.35 }}>{page.projectNum}</span>
+                        <div className="w-10 h-10 rounded-full flex items-center justify-center"
+                          style={{ border: `1.5px solid ${page.color}`, color: page.color, boxShadow: `0 0 8px ${page.color}60, inset 0 0 8px ${page.color}25` }}>
+                          <ArrowUpRight className="w-4 h-4" style={{ filter: `drop-shadow(0 0 2px ${page.color})` }} />
+                        </div>
                       </div>
                     </div>
                   )}
@@ -436,6 +488,14 @@ export default function Projects() {
           </div>
         </div>
       </div>
+      
+      {/* Project Details Modal */}
+      <ProjectModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        project={activeProject || {}}
+        title={activeProject?.projectTitle || ''}
+      />
     </section>
   )
 }

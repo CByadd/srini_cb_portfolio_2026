@@ -20,6 +20,7 @@ gsap.registerPlugin(ScrollTrigger)
 // Force scroll to top before the page even unloads
 if (typeof window !== 'undefined') {
   window.history.scrollRestoration = 'manual'
+  ScrollTrigger.clearScrollMemory('manual')
   window.onbeforeunload = () => {
     window.scrollTo(0, 0)
   }

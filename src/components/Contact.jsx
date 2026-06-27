@@ -1,7 +1,9 @@
 import { useRef, useEffect, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Send, Mail, User, MessageSquare, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import ConnectNetwork from './ConnectNetwork'
+import Signature from './Signature'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,8 +20,6 @@ const contactLinks = [
 
 export default function Contact() {
   const sectionRef = useRef(null)
-  const formRef = useRef(null)
-  const [focused, setFocused] = useState(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -61,16 +61,6 @@ export default function Contact() {
 
     return () => ctx.revert()
   }, [])
-
-  const inputStyle = (fieldName) => ({
-    background: focused === fieldName ? 'rgba(17, 17, 19, 0.8)' : 'rgba(17, 17, 19, 0.5)',
-    border: `1px solid ${focused === fieldName ? `rgba(${ACCENT_RGB}, 0.2)` : 'rgba(255,255,255,0.04)'}`,
-    boxShadow: focused === fieldName ? `0 0 20px rgba(${ACCENT_RGB}, 0.05), inset 0 0 20px rgba(${ACCENT_RGB}, 0.02)` : 'none',
-    transition: 'all 0.4s cubic-bezier(0.16,1,0.3,1)',
-    outline: 'none',
-    color: '#fff',
-    fontFamily: 'var(--font-display)',
-  })
 
   return (
     <section
@@ -115,103 +105,41 @@ export default function Contact() {
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-        {/* Form */}
+        {/* Animation */}
         <div className="contact-form-container lg:col-span-3">
-          <form
-            ref={formRef}
-            className="rounded-[28px] p-8 md:p-12 glass-card"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            {/* Holographic shimmer on form */}
+          <div className="rounded-[28px] p-8 md:p-12 glass-card h-full min-h-[400px] flex flex-col items-center justify-center relative overflow-hidden group">
+            {/* Holographic shimmer */}
             <div
-              className="absolute inset-0 rounded-[28px] pointer-events-none opacity-30"
+              className="absolute inset-0 rounded-[28px] pointer-events-none opacity-30 z-0"
               style={{
                 background: 'linear-gradient(105deg, transparent 40%, rgba(var(--accent-rgb),0.02) 45%, rgba(var(--accent-bright-rgb),0.02) 50%, transparent 55%)',
                 backgroundSize: '200% 100%',
                 animation: 'shimmer 4s ease-in-out infinite',
               }}
             />
+            
+            {/* Subtle glow behind animation */}
+            <div 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] rounded-full z-0 pointer-events-none transition-all duration-700 opacity-50 group-hover:opacity-100 group-hover:scale-110"
+              style={{
+                background: `radial-gradient(circle, rgba(${ACCENT_RGB}, 0.15) 0%, transparent 70%)`,
+                filter: 'blur(30px)',
+              }}
+            />
 
-            <div className="relative z-10 flex flex-col gap-6">
-              {/* Name */}
-              <div>
-                <label className="text-[10px] tracking-widest text-zinc-500 uppercase block mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
-                  Name
-                </label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 pointer-events-none" />
-                  <input
-                    type="text"
-                    placeholder="Your name"
-                    className="w-full pl-11 pr-4 py-4 rounded-xl text-sm placeholder-zinc-600"
-                    style={inputStyle('name')}
-                    onFocus={() => setFocused('name')}
-                    onBlur={() => setFocused(null)}
-                  />
-                </div>
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="text-[10px] tracking-widest text-zinc-500 uppercase block mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
-                  Email
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 pointer-events-none" />
-                  <input
-                    type="email"
-                    placeholder="your@email.com"
-                    className="w-full pl-11 pr-4 py-4 rounded-xl text-sm placeholder-zinc-600"
-                    style={inputStyle('email')}
-                    onFocus={() => setFocused('email')}
-                    onBlur={() => setFocused(null)}
-                  />
-                </div>
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="text-[10px] tracking-widest text-zinc-500 uppercase block mb-2" style={{ fontFamily: 'var(--font-mono)' }}>
-                  Message
-                </label>
-                <div className="relative">
-                  <MessageSquare className="absolute left-4 top-4 w-4 h-4 text-zinc-600 pointer-events-none" />
-                  <textarea
-                    rows={5}
-                    placeholder="Tell me about your project..."
-                    className="w-full pl-11 pr-4 py-4 rounded-xl text-sm placeholder-zinc-600 resize-none"
-                    style={inputStyle('message')}
-                    onFocus={() => setFocused('message')}
-                    onBlur={() => setFocused(null)}
-                  />
-                </div>
-              </div>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="magnetic-btn group flex items-center justify-center gap-3 w-full py-4 rounded-xl text-sm font-bold uppercase tracking-wider cursor-pointer transition-all duration-500"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  background: ACCENT,
-                  color: '#000',
-                  border: 'none',
-                  boxShadow: `0 0 20px rgba(${ACCENT_RGB}, 0.2), 0 0 40px rgba(${ACCENT_RGB}, 0.05)`,
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = `0 0 30px rgba(${ACCENT_RGB}, 0.4), 0 0 60px rgba(${ACCENT_RGB}, 0.15)`
-                  e.currentTarget.style.transform = 'scale(1.02)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = `0 0 20px rgba(${ACCENT_RGB}, 0.2), 0 0 40px rgba(${ACCENT_RGB}, 0.05)`
-                  e.currentTarget.style.transform = 'scale(1)'
-                }}
-              >
-                <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                Send Message
-              </button>
+            <div className="absolute inset-0 w-full h-full">
+              <ConnectNetwork />
             </div>
-          </form>
+
+            {/* The animated signature */}
+            <div className="relative z-10 w-full flex items-center justify-center">
+              <Signature />
+            </div>
+            
+            <p className="absolute bottom-6 z-10 text-zinc-500 font-mono text-[10px] tracking-widest uppercase opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+              System Online
+            </p>
+          </div>
         </div>
 
         {/* Contact Links */}

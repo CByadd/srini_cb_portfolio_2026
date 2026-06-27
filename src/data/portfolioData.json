@@ -74,58 +74,79 @@
 
     {
       "num": "02",
-      "title": "Quantum Portfolio",
+      "title": "Adscape CMS",
       "colorType": "cyan",
       "pages": [
         {
           "type": "overview",
-          "subtitle": "Creative Web Experience",
-          "desc": "An award-worthy interactive portfolio featuring particle physics simulations, 3D camera movements, and cinematic scroll-driven storytelling with WebGL layers.",
-          "tags": ["Three.js", "GSAP", "React", "Shaders"],
+          "subtitle": "Multi-Platform Signage CMS & Edge Network",
+          "desc": "A comprehensive digital signage content management system built natively for Android, Windows, and Linux. Features real-time campaign scheduling, automated billing, and an edge network powered by Raspberry Pi and Android Player nodes.",
+          "tags": ["React", "Node.js", "Prisma", "Raspberry Pi", "Android", "Multi-platform"],
           "year": "2025",
-          "role": "Full Stack + Creative"
+          "role": "Freelancing Developer"
         },
         {
           "type": "feature",
-          "subtitle": "WebGL & Shaders",
-          "desc": "Custom GLSL shaders process millions of particles on the GPU at 60fps, perfectly synced with GSAP scroll narratives.",
-          "tags": ["WebGL", "GLSL", "GPU Computing"]
+          "subtitle": "Real-Time Telemetry & Sync",
+          "desc": "Powered by a robust WebSocket architecture, the system provides live health metrics of Raspberry Pi nodes, automated campaign deployment pipelines, and zero-downtime asset rotation.",
+          "tags": ["WebSockets", "Hardware APIs", "IoT Synchronization"]
         }
       ]
     },
     {
       "num": "03",
-      "title": "CryptoVault",
+      "title": "Well2Day Player App",
       "colorType": "accent",
       "pages": [
         {
           "type": "overview",
-          "subtitle": "Fintech Application",
-          "desc": "A secure cryptocurrency wallet and trading platform with real-time market data, multi-chain support, and institutional-grade security architecture.",
-          "tags": ["Next.js", "TypeScript", "Blockchain", "Chart.js"],
+          "subtitle": "Root-Level Android App & BMI Detection",
+          "desc": "A privileged root-level Android application designed for unattended health kiosks. Features real-time BMI detection, silent background updates, and a synchronized dashboard for hardware management.",
+          "tags": ["Android (Privileged)", "React Native", "Socket.io", "Chart.js"],
           "year": "2025",
-          "role": "Frontend Architect"
+          "role": "Freelancing Developer"
         }
       ]
     },
     {
       "num": "04",
-      "title": "Neural Studio",
+      "title": "Duffy's Furniture",
       "colorType": "cyan",
       "pages": [
         {
           "type": "overview",
-          "subtitle": "Creative Tool",
-          "desc": "An AI-powered design tool that generates UI components, animations, and visual assets through natural language prompts with real-time preview.",
-          "tags": ["React", "Python", "TensorFlow", "Canvas API"],
-          "year": "2024",
-          "role": "Full Stack Developer"
+          "subtitle": "International E-Commerce Platform",
+          "desc": "A high-performance international e-commerce platform built for a furniture retailer. Features robust inventory management, dynamic search, and seamless checkout.",
+          "tags": ["Next.js", "Node.js", "Prisma", "PostgreSQL", "Zustand"],
+          "year": "2026",
+          "role": "Freelancing Developer"
         },
         {
           "type": "feature",
-          "subtitle": "Generative UI Engine",
-          "desc": "A dynamic rendering engine that parses natural language directly into interactive React components on the canvas.",
-          "tags": ["TensorFlow", "AST Parsing", "React"]
+          "subtitle": "Headless Backend Architecture",
+          "desc": "A decoupled headless architecture utilizing Node.js for heavy inventory processing, while Next.js + Turbopack serves lightning-fast SSR pages globally.",
+          "tags": ["Shadcn UI", "React", "Express APIs"]
+        }
+      ]
+    },
+    {
+      "num": "05",
+      "title": "3D Renders",
+      "colorType": "accent",
+      "pages": [
+        {
+          "type": "overview",
+          "subtitle": "Blender & Maya 3D Works",
+          "desc": "A collection of 3D models and renders created using Blender and Autodesk Maya. Focuses on photorealistic lighting, material texturing, and complex polygonal modeling.",
+          "tags": ["Blender", "Autodesk Maya", "3D Modeling", "Rendering"],
+          "year": "2026",
+          "role": "3D Artist"
+        },
+        {
+          "type": "feature",
+          "subtitle": "Wireframe & Final Render",
+          "desc": "Detailed breakdown showing the base polygonal mesh and the final composite render, highlighting the lighting setup and material properties.",
+          "tags": ["Mesh", "Lighting", "Texturing"]
         }
       ]
     }
