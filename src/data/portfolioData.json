@@ -147,6 +147,12 @@
           "subtitle": "Wireframe & Final Render",
           "desc": "Detailed breakdown showing the base polygonal mesh and the final composite render, highlighting the lighting setup and material properties.",
           "tags": ["Mesh", "Lighting", "Texturing"]
+        },
+        {
+          "type": "feature",
+          "subtitle": "Additional 3D Works",
+          "desc": "Further exploration of 3D environments and assets, emphasizing photorealism and detailed material texturing.",
+          "tags": ["3D Modeling", "Rendering", "Materials"]
         }
       ]
     }

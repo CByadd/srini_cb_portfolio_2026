@@ -31,6 +31,8 @@ const ALL_PAGES = [
   { ...portfolioData.projects[4].pages[0], projectNum: '05', projectTitle: '3D Renders', color: ACCENT, colorRgb: ACCENT_RGB, leftPageImage: 'https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782554715/mkfzuv5ces4udnfqkewa.png' },
   { ...portfolioData.projects[4].pages[1], projectNum: '05', projectTitle: '3D Renders', color: ACCENT, colorRgb: ACCENT_RGB,
     leftPageImage: ['https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782554716/gpfrjb0trzjvw0bmp8cj.png','https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782554901/rkevbvqv2a1mt5qqbdkx.png'] },
+  { ...portfolioData.projects[4].pages[2], projectNum: '05', projectTitle: '3D Renders', color: ACCENT, colorRgb: ACCENT_RGB,
+    leftPageImage: ['https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782569119/aps4nyiquetycuvgwd9r.png','https://res.cloudinary.com/dvmuf6jfj/image/upload/v1782569278/ywb3hfe6ypxcdifmbgoh.jpg'] },
 ]
 const N = ALL_PAGES.length
 
