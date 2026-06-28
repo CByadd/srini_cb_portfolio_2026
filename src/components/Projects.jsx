@@ -42,6 +42,7 @@ export default function Projects() {
   const pagesRef       = useRef([])     // desktop
   const mobilePgRefs   = useRef([])     // mobile
   const dotsRef        = useRef([])     // mobile dots
+  const lastIndexRef   = useRef(-1)     // optimization for mobile scroll
 
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [activeProject, setActiveProject] = useState(null)
@@ -66,6 +67,19 @@ export default function Projects() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Magnetic Snap to Section Top
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top bottom',
+        end: 'top top',
+        snap: {
+          snapTo: [0, 1],
+          duration: { min: 0.15, max: 0.3 },
+          delay: 0,
+          ease: 'power4.inOut'
+        }
+      })
+
       const isMobile = window.innerWidth < 768
 
       /* ── MOBILE: portrait single-face flip book ─────────────────────── *
@@ -79,21 +93,24 @@ export default function Projects() {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top top',
-            end: `+=${N * 700}`,
+            end: () => `+=${N * (window.innerHeight * 1.2)}`, // Increased distance for a 'stronger' anchor
             pin: true,
-            scrub: 0.5,
+            scrub: 0.6, // Adds a smooth interpolation delay to the flip mechanics
             onUpdate: (self) => {
               const currIndex = Math.round(self.progress * (N - 1))
-              dotsRef.current.forEach((dot, i) => {
-                if (!dot) return
-                if (i === currIndex) {
-                  dot.style.width = '16px'
-                  dot.style.background = ACCENT
-                } else {
-                  dot.style.width = '5px'
-                  dot.style.background = 'rgba(255,255,255,0.1)'
-                }
-              })
+              if (lastIndexRef.current !== currIndex) {
+                lastIndexRef.current = currIndex
+                dotsRef.current.forEach((dot, i) => {
+                  if (!dot) return
+                  if (i === currIndex) {
+                    dot.style.width = '16px'
+                    dot.style.background = ACCENT
+                  } else {
+                    dot.style.width = '5px'
+                    dot.style.background = 'rgba(255,255,255,0.1)'
+                  }
+                })
+              }
             }
           },
         })
@@ -103,7 +120,7 @@ export default function Projects() {
           tl.to(mobilePgRefs.current[i], {
             rotateY: -180,
             duration: 1,
-            ease: 'power1.inOut',
+            ease: 'none', // Removed ease for instantly snappy 1:1 scroll sync
           }, i)
         }
         return
@@ -143,11 +160,11 @@ export default function Projects() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative bg-transparent py-16 md:py-32 select-none flex flex-col justify-center"
+      className="relative bg-transparent py-8 md:py-32 h-[100svh] md:h-auto min-h-[550px] md:min-h-0 select-none flex flex-col justify-center overflow-hidden"
       style={{ borderTop: `1px solid rgba(${ACCENT_RGB}, 0.04)` }}
     >
       {/* Header */}
-      <div className="projects-header relative z-10 w-full max-w-7xl mx-auto mb-4 px-6 md:px-12 flex flex-col md:flex-row justify-between items-start gap-4 md:gap-8">
+      <div className="projects-header relative z-10 w-full max-w-7xl mx-auto mb-2 md:mb-4 px-6 md:px-12 flex flex-col md:flex-row justify-between items-start gap-3 md:gap-8 shrink-0">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full" style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}, 0 0 20px rgba(${ACCENT_RGB},0.3)`, animation: 'dot-pulse 2s ease-in-out infinite' }} />
@@ -157,7 +174,7 @@ export default function Projects() {
             Pro<span className="neon-text-subtle" style={{ color: ACCENT }}>jects</span>
           </h2>
         </div>
-        <p className="max-w-lg text-zinc-400 font-light text-sm md:text-base leading-relaxed md:mt-4" style={{ fontFamily: 'var(--font-display)' }}>
+        <p className="max-w-lg text-zinc-400 font-light text-[11px] md:text-base leading-relaxed md:mt-4 hidden md:block" style={{ fontFamily: 'var(--font-display)' }}>
           A curated selection of projects showcasing cinematic web experiences, scalable architectures, and premium interactive design.
         </p>
       </div>
@@ -170,11 +187,11 @@ export default function Projects() {
           z-index juggling needed. Pages reveal naturally from the stack.
       ══════════════════════════════════════════════════════════════════════ */}
       <div
-        className="md:hidden relative z-10 w-full flex flex-col items-center mt-2"
+        className="md:hidden relative z-10 w-full flex flex-col items-center mt-0 flex-1 justify-center min-h-0"
         style={{ perspective: '1200px' }}
       >
         {/* Hint */}
-        <div className="flex items-center gap-1.5 mb-3">
+        <div className="flex items-center gap-1.5 mb-2 shrink-0">
           <span className="w-1 h-1 rounded-full" style={{ background: ACCENT }} />
           <span className="text-[9px] tracking-[0.22em] text-zinc-600 uppercase font-mono">scroll to flip</span>
           <span className="w-1 h-1 rounded-full" style={{ background: ACCENT }} />
@@ -182,8 +199,8 @@ export default function Projects() {
 
         {/* Book */}
         <div
-          className="relative mx-auto"
-          style={{ width: 'min(90vw, 340px)', height: '530px', transformStyle: 'preserve-3d' }}
+          className="relative mx-auto w-[85vw] max-w-[340px]"
+          style={{ height: '55vh', minHeight: '400px', maxHeight: '500px' }}
         >
           {/* Shadow back-cover */}
           <div className="absolute inset-0 rounded-2xl"
@@ -197,18 +214,16 @@ export default function Projects() {
                 key={i}
                 ref={el => mobilePgRefs.current[i] = el}
                 className="absolute inset-0 origin-left"
-                style={{ zIndex: N - i, transformStyle: 'preserve-3d', transform: 'rotateY(0deg)' }}
+                style={{ zIndex: N - i, transform: 'rotateY(0deg)' }}
               >
                 <div
-                  className="absolute inset-0 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:scale-[1.01] transition-all duration-300"
+                  className="absolute inset-0 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-2xl hover:scale-[1.01] transition-transform duration-200"
                   onClick={() => page.projectNum && handleProjectClick(page)}
                   style={{
                     backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
-                    transform: 'translateZ(1px)',
                     background: isCover ? '#0a0a0c' : 'rgba(11,11,13,1)',
                     border: '1px solid rgba(255,255,255,0.07)',
                     borderLeft: '3px solid rgba(255,255,255,0.03)',
-                    boxShadow: '-4px 0 16px rgba(0,0,0,0.9)',
                   }}
                 >
                   <div className="absolute left-0 top-5 bottom-5 w-[2px] rounded-full pointer-events-none z-10"
@@ -222,9 +237,9 @@ export default function Projects() {
                         <span className="text-white font-bold text-base" style={{ fontFamily: 'var(--font-display)' }}>CB</span>
                       </div>
                       <div className="text-center">
-                        <h2 className="text-[38px] font-black text-white uppercase leading-none tracking-widest" style={{ fontFamily: 'var(--font-display)' }}>Selected<br />Works</h2>
+                        <h2 className="text-[32px] font-black text-white uppercase leading-none tracking-widest" style={{ fontFamily: 'var(--font-display)' }}>Selected<br />Works</h2>
                         <div className="h-[1px] w-10 mx-auto mt-4 mb-3 bg-zinc-700/60" />
-                        <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono">2024 — 2026</p>
+                        <p className="text-[9px] text-zinc-500 uppercase tracking-widest font-mono">2024 — 2026</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full" style={{ background: ACCENT, animation: 'dot-pulse 2s ease-in-out infinite' }} />
@@ -269,9 +284,8 @@ export default function Projects() {
                             style={{
                               color: page.color,
                               borderColor: `${page.color}25`,
-                              background: 'rgba(0,0,0,0.85)',
-                              backdropFilter: 'blur(8px)',
-                              boxShadow: `0 0 12px ${page.color}15`,
+                              background: 'rgba(0,0,0,0.95)',
+                              // backdropFilter removed for mobile 3D performance
                             }}
                           >
                             PROJECT // {page.projectNum}
@@ -288,8 +302,8 @@ export default function Projects() {
                         <div
                           className="absolute bottom-2 left-2 right-2 z-20 pointer-events-none flex items-center gap-2 px-2 py-1 rounded border"
                           style={{
-                            background: 'rgba(0,0,0,0.82)',
-                            backdropFilter: 'blur(8px)',
+                            background: 'rgba(0,0,0,0.95)',
+                            // backdropFilter removed for mobile
                             borderColor: 'rgba(255,255,255,0.05)',
                           }}
                         >
@@ -303,14 +317,14 @@ export default function Projects() {
                       </div>
 
                       {/* Info bottom 60% */}
-                      <div className="flex-1 flex flex-col justify-between p-4 min-h-0 overflow-hidden">
+                      <div className="flex-1 flex flex-col justify-between p-3 min-h-0 overflow-hidden">
                         <div className="flex-1 min-h-0">
                           <div className="flex items-center gap-1.5 mb-1.5">
-                            <span className="text-[8px] tracking-widest text-zinc-500 uppercase font-mono">{page.year}</span>
-                            <span style={{ color: page.color, fontSize: '5px' }}>●</span>
-                            <span className="text-[8px] tracking-widest text-zinc-500 uppercase font-mono">{page.role}</span>
+                            <span className="text-[7px] tracking-widest text-zinc-500 uppercase font-mono">{page.year}</span>
+                            <span style={{ color: page.color, fontSize: '4px' }}>●</span>
+                            <span className="text-[7px] tracking-widest text-zinc-500 uppercase font-mono">{page.role}</span>
                           </div>
-                          <h3 className="text-[17px] font-black uppercase text-white tracking-tight leading-none mb-1"
+                          <h3 className="text-[15px] font-black uppercase text-white tracking-tight leading-none mb-1"
                             style={{ fontFamily: 'var(--font-display)' }}>{page.projectTitle}</h3>
                           {page.type === 'feature' && (
                             <p className="text-[10px] font-semibold text-zinc-300 leading-tight mb-1">{page.subtitle}</p>
@@ -319,7 +333,7 @@ export default function Projects() {
                             {page.type === 'feature' ? 'Feature Deep Dive' : page.subtitle}
                           </p>
                           <div className="h-[1px] mb-2" style={{ background: `linear-gradient(to right, ${page.color}50, transparent)` }} />
-                          <p className="text-[10px] text-zinc-400 font-light leading-relaxed mb-2"
+                          <p className="text-[9px] text-zinc-400 font-light leading-relaxed mb-1.5"
                             style={{ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}>{page.desc}</p>
                           <div className="flex flex-wrap gap-1">
                             {page.tags?.map((tag, tIdx) => (
@@ -348,7 +362,7 @@ export default function Projects() {
         </div>
 
         {/* Page dots */}
-        <div className="flex items-center gap-1.5 mt-5">
+        <div className="flex items-center gap-1.5 mt-3 shrink-0">
           {ALL_PAGES.map((_, i) => (
             <div key={i} ref={el => dotsRef.current[i] = el} className="rounded-full transition-all duration-300"
               style={{ width: i === 0 ? '16px' : '5px', height: '5px', background: i === 0 ? ACCENT : 'rgba(255,255,255,0.1)' }} />

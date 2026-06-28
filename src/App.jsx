@@ -48,9 +48,9 @@ function App() {
 
   // Loading timeline and entrance
   useEffect(() => {
-    // GSAP Setup
-    gsap.set(lineRef.current, { width: '0%', opacity: 1 })
-    gsap.set(boxRef.current, { scale: 0, opacity: 0, width: 0, height: 0 })
+    // GSAP Setup - Use transform scaling instead of width/height for buttery smooth 60fps performance
+    gsap.set(lineRef.current, { scaleX: 0, transformOrigin: 'left', opacity: 1 })
+    gsap.set(boxRef.current, { scale: 0, opacity: 0 }) // Uses pre-set CSS width/height
     gsap.set(logoImgRef.current, { opacity: 0, y: 20, scale: 0.8 })
     gsap.set(logoTextRef.current, { opacity: 0, y: 20 })
     gsap.set(contentRef.current, { opacity: 0, scale: 0.96, y: 15 })
@@ -63,18 +63,16 @@ function App() {
     })
 
     tl.to(lineRef.current, {
-      width: '100%',
-      duration: 1.5,
-      ease: 'power3.inOut'
+      scaleX: 1,
+      duration: 1.2,
+      ease: 'power4.inOut'
     })
     .to(boxRef.current, {
       scale: 1,
       opacity: 1,
-      width: 340,
-      height: 240, // Slightly taller to fit logo and text nicely stacked
-      duration: 0.6,
-      ease: 'back.out(1.4)'
-    }, '-=0.15')
+      duration: 0.8,
+      ease: 'back.out(1.2)'
+    }, '-=0.2')
     // Animate IN: Logo first, then text
     .to([logoImgRef.current, logoTextRef.current], {
       opacity: 1,
@@ -89,36 +87,35 @@ function App() {
       opacity: 0,
       y: 10,
       duration: 0.4,
-      delay: 0.7, // Keep them both visible for a bit
+      delay: 0.5, 
       ease: 'power2.in'
     })
     // Move logo to absolute center vertically since text is gone (visual polish)
     .to(logoImgRef.current, {
-      y: 20, // Shifts down slightly to occupy the dead space left by the text
+      y: 20, 
       duration: 0.4,
       ease: 'power2.inOut'
-    }, '<') // Runs at the same time the text fades out
+    }, '<') 
     // Then Logo out
     .to(logoImgRef.current, {
       opacity: 0,
       scale: 0.5,
       duration: 0.4,
-      delay: 0.3, // Keep the logo alone in the center for a brief moment
+      delay: 0.2, 
       ease: 'power3.in'
     })
-    // Finally, transition the box
+    // Finally, transition the box out (shrink instead of exploding to 25x to save mobile GPU)
     .to(boxRef.current, {
-      width: '100vw',
-      height: '100vh',
-      borderRadius: '0px',
-      duration: 0.75,
-      ease: 'power4.inOut'
+      scale: 0.9,
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power3.in'
     }, '-=0.1')
     .to(containerRef.current, {
       opacity: 0,
-      duration: 0.5,
+      duration: 0.6,
       ease: 'power2.inOut'
-    })
+    }, '<+=0.2')
     .to(contentRef.current, {
       opacity: 1,
       scale: 1,
@@ -126,7 +123,7 @@ function App() {
       duration: 1.1,
       ease: 'power3.out',
       clearProps: 'transform'
-    }, '-=0.35')
+    }, '<+=0.1')
 
     return () => {
       tl.kill()
@@ -141,11 +138,11 @@ function App() {
     window.scrollTo(0, 0)
 
     const lenis = new Lenis({
-      duration: 0.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Expo out for snappy resolution
+      lerp: 0.08, // Buttery smooth infinite scroll interpolation
       wheelMultiplier: 1,
       smoothWheel: true,
-      syncTouch: true,
+      syncTouch: true, // Applies smooth scrolling to mobile touch inputs
+      touchMultiplier: 1.5 // Enhances mobile scrolling responsiveness
     })
 
     // Force Lenis to absolute top immediately
@@ -186,20 +183,22 @@ function App() {
           {/* Loading line — neon red glow */}
           <div
             ref={lineRef}
-            className="absolute left-0 w-0 h-[2px]"
+            className="absolute left-0 w-full h-[2px] origin-left"
             style={{
               background: 'linear-gradient(90deg, transparent, #ff003c, transparent)',
               boxShadow: '0 0 15px rgba(255,0,60,0.6), 0 0 40px rgba(255,0,60,0.2)',
+              willChange: 'transform, opacity'
             }}
           />
 
           {/* Loading box */}
           <div
             ref={boxRef}
-            className="w-0 h-0 bg-black rounded-xl opacity-0 scale-0 flex flex-col items-center justify-center gap-5 overflow-hidden"
+            className="w-[340px] h-[240px] bg-black rounded-xl opacity-0 scale-0 flex flex-col items-center justify-center gap-5 overflow-hidden"
             style={{
               border: '1px solid rgba(255,0,60,0.1)',
               boxShadow: 'inset 0 2px 4px rgba(255,0,60,0.05), inset 0 -2px 6px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,0,60,0.03)',
+              willChange: 'transform, opacity'
             }}
           >
             {/* Logo Image */}

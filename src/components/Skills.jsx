@@ -15,9 +15,17 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
 
   // Track dynamic scroll props for the render loop without causing re-renders
   const physicsRef = useRef({ scrollProgress: 0, activeCategoryIndex: 0, totalPanels: 1 })
+  const isMobileRef = useRef(window.innerWidth < 768)
+
   useEffect(() => {
     physicsRef.current = { scrollProgress, activeCategoryIndex, totalPanels }
   }, [scrollProgress, activeCategoryIndex, totalPanels])
+
+  useEffect(() => {
+    const handleResize = () => { isMobileRef.current = window.innerWidth < 768 }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // 1. Draw Loop (Runs constantly)
   useEffect(() => {
@@ -26,8 +34,19 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
     const ctx = canvas.getContext('2d')
     let animationFrameId
     let time = 0
+    let isVisible = true
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting
+    }, { threshold: 0 })
+    observer.observe(canvas)
     
     const draw = () => {
+      if (!isVisible) {
+        animationFrameId = requestAnimationFrame(draw)
+        return
+      }
+
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       time += 0.02
       
@@ -37,15 +56,15 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
         // Skip hidden particles
         if (p.localTargetX === -1000) return
 
-        const isMobile = window.innerWidth < 768
+        const isMobile = isMobileRef.current
         const baseCX = isMobile ? canvas.width / 2 : canvas.width * 0.75
         
         // Calculate dynamic on-screen center based on scroll physics!
         const { scrollProgress: sp, activeCategoryIndex: aci, totalPanels: tp } = physicsRef.current
-        const trackScrollX = sp * (tp - 1) * window.innerWidth * 1.5 // Scaled to Canvas DPI
-        const dynamicCX = baseCX + (aci * window.innerWidth * 1.5 - trackScrollX)
-        // On mobile: particle sits near top-center (30% down); on desktop: vertically centered
-        const dynamicCY = isMobile ? canvas.height * 0.28 : canvas.height / 2
+        const trackScrollX = sp * (tp - 1) * (canvas.width / 1.5) // Scaled to Canvas DPI
+        const dynamicCX = baseCX + (aci * (canvas.width / 1.5) - trackScrollX)
+        // On mobile: particle sits lower (38% down) to clear the header; on desktop: vertically centered
+        const dynamicCY = isMobile ? canvas.height * 0.38 : canvas.height / 2
         
         // Generative noise drift for a subtle "wave" feel around the shape
         const driftX = Math.sin(time + p.speedOffset) * 6
@@ -54,9 +73,9 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
         const finalTargetX = dynamicCX + p.localTargetX + driftX
         const finalTargetY = dynamicCY + p.localTargetY + driftY
 
-        // Smooth morphing transition (spring/lerp physics)
-        p.x += (finalTargetX - p.x) * 0.08
-        p.y += (finalTargetY - p.y) * 0.08
+        // Fast morphing transition (spring/lerp physics)
+        p.x += (finalTargetX - p.x) * 0.18
+        p.y += (finalTargetY - p.y) * 0.18
         
         ctx.fillStyle = p.color
         // Subtle opacity pulsing
@@ -74,6 +93,7 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
     
     return () => {
       cancelAnimationFrame(animationFrameId)
+      observer.disconnect()
     }
   }, [])
   
@@ -100,11 +120,12 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
     tCtx.fillStyle = 'black'
     tCtx.strokeStyle = 'black'
     
-    const isMobile = window.innerWidth < 768
+    const isMobile = isMobileRef.current
     const cx = isMobile ? width / 2 : width * 0.75
-    // On mobile: shape is near top-center (28% down); on desktop: vertically centered
-    const cy = isMobile ? height * 0.28 : height / 2
-    const size = Math.min(isMobile ? width : width / 2, isMobile ? height * 0.45 : height) * 0.75 // Smaller on mobile so it fits top area
+    // On mobile: shape is lower (38% down) to clear header; on desktop: vertically centered
+    const cy = isMobile ? height * 0.38 : height / 2
+    // Increase base mobile sizing calculation significantly
+    const size = isMobile ? Math.min(width * 0.85, height * 0.5) : Math.min(width / 2, height) * 0.75
     
     // Detailed Shape Rendering
     if (activeShape === 'Globe') {
@@ -416,7 +437,31 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
       tCtx.beginPath(); tCtx.roundRect(cx + w/2 + size*0.04, cy - size*0.05, size*0.08, size*0.35, size*0.04); tCtx.fill();
       tCtx.beginPath(); tCtx.roundRect(cx - size*0.15, cy + size*0.35, size*0.08, size*0.15, size*0.04); tCtx.fill();
       tCtx.beginPath(); tCtx.roundRect(cx + size*0.07, cy + size*0.35, size*0.08, size*0.15, size*0.04); tCtx.fill();
-    } else if (activeShape === 'C++ Native Desktop Apps' || activeShape === 'Memory Optimization' || activeShape === 'Win32 / Core Graphics') {
+    } else if (activeShape === 'C++ Native Desktop Apps') {
+      // Native App Window GUI
+      const w = size * 0.8
+      const h = size * 0.6
+      tCtx.lineWidth = size * 0.02
+      tCtx.lineJoin = 'round'
+      // Outer window
+      tCtx.beginPath(); tCtx.roundRect(cx - w/2, cy - h/2, w, h, size*0.04); tCtx.stroke();
+      // Title bar line
+      tCtx.beginPath(); tCtx.moveTo(cx - w/2, cy - h/2 + size*0.12); tCtx.lineTo(cx + w/2, cy - h/2 + size*0.12); tCtx.stroke();
+      // Window controls (close, min, max)
+      tCtx.beginPath(); tCtx.arc(cx - w/2 + size*0.08, cy - h/2 + size*0.06, size*0.015, 0, Math.PI*2); tCtx.fill();
+      tCtx.beginPath(); tCtx.arc(cx - w/2 + size*0.14, cy - h/2 + size*0.06, size*0.015, 0, Math.PI*2); tCtx.fill();
+      tCtx.beginPath(); tCtx.arc(cx - w/2 + size*0.20, cy - h/2 + size*0.06, size*0.015, 0, Math.PI*2); tCtx.fill();
+      // Inner content (Sidebar + Main area)
+      tCtx.beginPath(); tCtx.moveTo(cx - w/2 + size*0.25, cy - h/2 + size*0.12); tCtx.lineTo(cx - w/2 + size*0.25, cy + h/2); tCtx.stroke();
+      // Code blocks in main area
+      tCtx.fillRect(cx - w/2 + size*0.35, cy - h/2 + size*0.25, size*0.2, size*0.02)
+      tCtx.fillRect(cx - w/2 + size*0.35, cy - h/2 + size*0.32, size*0.3, size*0.02)
+      tCtx.fillRect(cx - w/2 + size*0.35, cy - h/2 + size*0.39, size*0.15, size*0.02)
+      // Sidebar items
+      tCtx.fillRect(cx - w/2 + size*0.06, cy - h/2 + size*0.25, size*0.13, size*0.015)
+      tCtx.fillRect(cx - w/2 + size*0.06, cy - h/2 + size*0.32, size*0.1, size*0.015)
+      tCtx.fillRect(cx - w/2 + size*0.06, cy - h/2 + size*0.39, size*0.12, size*0.015)
+    } else if (activeShape === 'Memory Optimization') {
       const chipSize = size * 0.45
       tCtx.beginPath(); tCtx.roundRect(cx - chipSize/2, cy - chipSize/2, chipSize, chipSize, size*0.05); tCtx.fill();
       tCtx.globalCompositeOperation = 'destination-out'
@@ -435,6 +480,52 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
          tCtx.beginPath(); tCtx.moveTo(cx - chipSize/2, cy + offset); tCtx.lineTo(cx - chipSize/2 - size*0.1, cy + offset); tCtx.stroke();
          tCtx.beginPath(); tCtx.moveTo(cx + chipSize/2, cy + offset); tCtx.lineTo(cx + chipSize/2 + size*0.1, cy + offset); tCtx.stroke();
       }
+    } else if (activeShape === 'Win32 / Core Graphics') {
+      // Classic Windows Logo in perspective (Universally known for Win32)
+      const drawPane = (p1, p2, p3, p4) => {
+        tCtx.beginPath()
+        tCtx.moveTo(p1.x, p1.y)
+        tCtx.lineTo(p2.x, p2.y)
+        tCtx.lineTo(p3.x, p3.y)
+        tCtx.lineTo(p4.x, p4.y)
+        tCtx.closePath()
+        tCtx.fill()
+      }
+      
+      const gap = size * 0.025
+      const leftX = cx - size*0.35
+      const rightX = cx + size*0.35
+      const midLeftX = cx - gap
+      const midRightX = cx + gap
+      
+      // Top-Left
+      drawPane(
+        {x: leftX, y: cy - size*0.15},
+        {x: midLeftX, y: cy - size*0.22},
+        {x: midLeftX, y: cy - gap},
+        {x: leftX, y: cy - gap}
+      )
+      // Top-Right
+      drawPane(
+        {x: midRightX, y: cy - size*0.23},
+        {x: rightX, y: cy - size*0.32},
+        {x: rightX, y: cy - gap},
+        {x: midRightX, y: cy - gap}
+      )
+      // Bottom-Left
+      drawPane(
+        {x: leftX, y: cy + gap},
+        {x: midLeftX, y: cy + gap},
+        {x: midLeftX, y: cy + size*0.22},
+        {x: leftX, y: cy + size*0.15}
+      )
+      // Bottom-Right
+      drawPane(
+        {x: midRightX, y: cy + gap},
+        {x: rightX, y: cy + gap},
+        {x: rightX, y: cy + size*0.32},
+        {x: midRightX, y: cy + size*0.23}
+      )
     } else if (activeShape === 'DevOps (Azure / AWS)') {
       tCtx.beginPath(); tCtx.arc(cx - size*0.2, cy, size*0.2, 0, Math.PI*2); tCtx.fill();
       tCtx.beginPath(); tCtx.arc(cx + size*0.2, cy, size*0.15, 0, Math.PI*2); tCtx.fill();
@@ -505,7 +596,7 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-full object-contain pointer-events-none transition-opacity duration-500"
+      className="w-full h-full object-contain pointer-events-none transition-opacity duration-200"
     />
   )
 }
@@ -513,15 +604,16 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
 function SkillHoverRow({ skill, setHoveredSkill }) {
   return (
     <div 
-      className="flex items-center justify-between border-b border-white/5 pb-3 cursor-pointer group hover:border-red-500/30 transition-colors"
+      className="flex items-center justify-between border-b border-white/5 pb-2 md:pb-3 cursor-pointer group hover:border-red-500/30 transition-colors select-none"
       onMouseEnter={() => setHoveredSkill(skill.name)}
       onMouseLeave={() => setHoveredSkill(null)}
+      onClick={() => setHoveredSkill(skill.name)}
     >
-      <div className="flex items-center gap-3">
-        <span className="text-xs font-mono text-red-500/50 group-hover:text-red-500 transition-colors">[{skill.hex}]</span>
-        <span className="text-lg text-zinc-300 font-medium group-hover:text-white transition-colors">{skill.name}</span>
+      <div className="flex items-center gap-2 md:gap-3">
+        <span className="text-[10px] md:text-xs font-mono text-red-500/50 group-hover:text-red-500 transition-colors">[{skill.hex}]</span>
+        <span className="text-base md:text-lg text-zinc-300 font-medium group-hover:text-white transition-colors">{skill.name}</span>
       </div>
-      <span className="text-xs font-mono tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors">PRT:{skill.port}</span>
+      <span className="text-[10px] md:text-xs font-mono tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors">PRT:{skill.port}</span>
     </div>
   )
 }
@@ -535,8 +627,27 @@ export default function Skills() {
   
   const categories = portfolioData.skillCategories
 
+  // Clear hovered skill (reset shape) when scrolling to a new category panel
+  useEffect(() => {
+    setGlobalHoveredSkill(null)
+  }, [activeCategoryIndex])
+
+  // Setup GSAP
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Magnetic Snap to Section Top
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top bottom',
+        end: 'top top',
+        snap: {
+          snapTo: [0, 1],
+          duration: { min: 0.15, max: 0.3 },
+          delay: 0,
+          ease: 'power4.inOut'
+        }
+      })
+
       const totalPanels = categories.length
       
       const pauseDuration = 0.3 // Shorter pause duration at the end
@@ -545,14 +656,14 @@ export default function Skills() {
           trigger: sectionRef.current,
           start: "center center",
           pin: true,
-          scrub: 0.4,
+          scrub: 0.02, // Near instant scrub delay so visual panels snap instantly
           snap: { 
             snapTo: "labels",
-            duration: { min: 0.08, max: 0.25 },
-            delay: 0.01,
-            ease: "expo.out"
+            duration: 0.01, // Flat minimal duration for the actual snap jump
+            delay: 0,
+            ease: "none" // No easing curve, just teleport to the snap point
           },
-          end: () => `+=${window.innerWidth * (totalPanels + pauseDuration)}`, // Much shorter pause
+          end: () => `+=${window.innerWidth < 768 ? window.innerHeight * totalPanels * 1.5 : window.innerWidth * (totalPanels + pauseDuration)}`, // Longer scroll distance on mobile for a 'stronger' anchor
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             // Moving takes totalPanels - 1. Pause takes pauseDuration.
@@ -600,9 +711,27 @@ export default function Skills() {
     <section 
       id="skills" 
       ref={sectionRef} 
-      className="relative h-screen w-full bg-black flex items-center z-20"
+      className="relative h-[100svh] w-full bg-black flex items-center z-20"
       style={{ overflow: 'hidden' }}
     >
+      {/* Header fixed to the top left of the pinned section */}
+      <div className="absolute top-8 md:top-32 left-0 w-full z-50 pointer-events-none">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-start gap-3 md:gap-8">
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full" style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}, 0 0 20px rgba(255, 0, 60, 0.3)`, animation: 'dot-pulse 2s ease-in-out infinite' }} />
+              <span className="text-[10px] tracking-[0.18em] text-zinc-500 uppercase" style={{ fontFamily: 'var(--font-mono)' }}>03 / Core Competencies</span>
+            </div>
+            <h2 className="text-4xl md:text-[64px] font-black leading-none tracking-tight uppercase text-white m-0" style={{ fontFamily: 'var(--font-display)' }}>
+              Sk<span className="neon-text-subtle" style={{ color: ACCENT }}>ills</span>
+            </h2>
+          </div>
+          <p className="max-w-lg text-zinc-400 font-light text-[11px] md:text-base leading-relaxed md:mt-4 hidden md:block" style={{ fontFamily: 'var(--font-display)' }}>
+            Expertise across full-stack development, cloud architecture, and systems engineering, with a focus on performant, scalable solutions.
+          </p>
+        </div>
+      </div>
+
       {/* Global Particle Canvas pinned for seamless full-screen scroll morphing */}
       <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
         <ParticleShapeCanvas 
@@ -631,26 +760,26 @@ export default function Skills() {
           return (
             <div 
               key={idx} 
-              className="skill-panel w-screen h-screen flex-shrink-0 flex items-start md:items-center justify-center px-6 md:px-24 pointer-events-none"
+              className="skill-panel w-screen h-[100svh] flex-shrink-0 flex items-start md:items-center justify-center px-6 md:px-24 pointer-events-none"
             >
               {/* Mobile: column layout — particle sits top via canvas, text content bottom half */}
               {/* Desktop: row layout — text left, particle right */}
-              <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-end md:items-center justify-between gap-4 md:gap-12 h-full pb-8 pt-[52vh] md:pt-0 md:pb-0 md:py-24">
+              <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-end md:justify-between gap-4 md:gap-12 h-full pb-8 pt-[55svh] md:pt-0 md:pb-0 md:py-24">
                 
                 {/* Text & Skills Data */}
-                <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto">
+                <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto pb-4 md:pb-0">
                   <span className="text-[10px] md:text-xs font-mono tracking-[0.2em] text-red-500 uppercase mb-2 md:mb-4 block">
                     MODULE 0{idx + 1} // {cat.icon.toUpperCase()} SYSTEM
                   </span>
                   
                   <h2 className="text-4xl md:text-7xl lg:text-8xl font-black uppercase leading-[0.85] tracking-tight mb-4 md:mb-8" style={{ fontFamily: 'var(--font-display)' }}>
                     <span className="text-white block">{firstPart}</span>
-                    <span className="text-transparent bg-clip-text block transition-all duration-500" style={{ WebkitTextStroke: '2px var(--accent)', backgroundImage: globalHoveredSkill ? 'linear-gradient(to bottom, #ffffff, #aaaaaa)' : 'linear-gradient(to bottom, var(--accent), var(--accent-dark))' }}>
+                    <span className="text-transparent bg-clip-text block transition-all duration-200" style={{ WebkitTextStroke: '2px var(--accent)', backgroundImage: globalHoveredSkill ? 'linear-gradient(to bottom, #ffffff, #aaaaaa)' : 'linear-gradient(to bottom, var(--accent), var(--accent-dark))' }}>
                       {globalHoveredSkill ? 'ANALYZING' : (secondPart || "SYSTEMS")}
                     </span>
                   </h2>
                   
-                  <div className="space-y-3 md:space-y-4 max-w-md relative z-20">
+                  <div className="space-y-2 md:space-y-4 max-w-md relative z-20">
                     {cat.skills.map((skill, sIdx) => (
                       <SkillHoverRow 
                         key={sIdx} 

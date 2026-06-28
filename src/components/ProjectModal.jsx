@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Server, Activity, Zap, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, Server, Activity, Zap, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import Lenis from 'lenis'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
 import { localCloudMarkdown } from '../data/localCloudArchitecture'
 import { adscapeMarkdown } from '../data/adscapeArchitecture'
 import { well2dayMarkdown } from '../data/well2dayArchitecture'
@@ -12,18 +16,53 @@ import { duffysMarkdown } from '../data/duffysArchitecture'
 
 export default function ProjectModal({ isOpen, onClose, project, title }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [fullscreenDiagram, setFullscreenDiagram] = useState(null)
 
   // Lock background scroll when modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden'
       setCurrentImageIndex(0)
+      setFullscreenDiagram(null)
     } else {
       document.body.style.overflow = ''
     }
     return () => {
       document.body.style.overflow = ''
     }
+  }, [isOpen, project])
+
+  // Scroll reveal animation for modal content
+  useEffect(() => {
+    if (!isOpen) return
+    
+    // Give the DOM a moment to render the markdown before calculating scroll positions
+    const timer = setTimeout(() => {
+      const ctx = gsap.context(() => {
+        const elements = gsap.utils.toArray('.modal-reveal, .prose > *')
+        
+        elements.forEach((el, i) => {
+          gsap.fromTo(el, 
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1, 
+              y: 0,
+              duration: 0.5,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                scroller: '#modal-scroll-container',
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+              }
+            }
+          )
+        })
+      })
+      return () => ctx.revert()
+    }, 450) // Wait for modal spring animation to finish before animating text
+    
+    return () => clearTimeout(timer)
   }, [isOpen, project])
 
   const images = project.projectNum === '05'
@@ -51,27 +90,33 @@ export default function ProjectModal({ isOpen, onClose, project, title }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-8"
+          className="fixed inset-0 z-[9999] flex items-center justify-center md:p-8"
+          style={{ perspective: '1200px' }}
         >
           {/* Backdrop */}
-          <div 
-            className="absolute inset-0 backdrop-blur-md modal-overlay-animated"
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+            className="absolute inset-0 bg-black/85"
             onClick={onClose}
           />
           
           {/* Modal Container */}
           <motion.div
-            initial={{ y: 30, opacity: 0, scale: 0.98 }}
+            initial={{ y: 50, opacity: 0, scale: 0.98 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 30, opacity: 0, scale: 0.98 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="relative w-full max-w-4xl h-[85vh] my-auto bg-[#0a0a0c]/95 border border-white/10 rounded-3xl shadow-2xl flex flex-col overflow-hidden backdrop-blur-md"
-            style={{ 
-              boxShadow: '0 30px 60px -12px rgba(0, 0, 0, 1), 0 0 50px rgba(255, 0, 60, 0.15)' 
-            }}
+            transition={{ type: 'spring', damping: 25, stiffness: 200, mass: 0.5 }}
+            className="relative w-full max-w-4xl h-[100dvh] md:h-[85vh] bg-[#0a0a0c] md:border border-white/10 md:rounded-[32px] flex flex-col overflow-hidden md:shadow-2xl"
           >
+            {/* Edge glare */}
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none" />
+
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/5 bg-white/[0.02]">
+            <div className="flex items-center justify-between p-4 md:p-6 border-b border-white/5 bg-[#0a0a0c] sticky top-0 z-50">
               <div className="flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-[#ff003c] animate-pulse" style={{ boxShadow: '0 0 10px #ff003c' }} />
                 <h2 className="text-xl md:text-2xl font-bold uppercase tracking-widest text-white font-display">
@@ -88,13 +133,14 @@ export default function ProjectModal({ isOpen, onClose, project, title }) {
             
             {/* Scrollable Markdown Content */}
             <div 
+              id="modal-scroll-container"
               className="flex-1 overflow-y-auto p-6 md:p-10 custom-scrollbar"
               style={{ overscrollBehavior: 'contain' }}
               data-lenis-prevent
             >
               {/* Image Gallery / Carousel */}
               {images.length > 0 && (
-                <div className="relative w-full aspect-video mb-10 rounded-2xl overflow-hidden bg-black/50 border border-white/5 shadow-lg">
+                <div className="modal-reveal relative w-full aspect-video mb-10 rounded-2xl overflow-hidden bg-black/50 border border-white/5 shadow-lg">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentImageIndex}
@@ -136,7 +182,7 @@ export default function ProjectModal({ isOpen, onClose, project, title }) {
               )}
 
               {!content && (
-                <div className="mb-8">
+                <div className="modal-reveal mb-8">
                   {project.subtitle && <h3 className="text-2xl font-bold mb-4 font-display text-white">{project.subtitle}</h3>}
                   {project.desc && <p className="text-zinc-400 leading-relaxed mb-6">{project.desc}</p>}
                   {project.tags && (
@@ -233,16 +279,14 @@ export default function ProjectModal({ isOpen, onClose, project, title }) {
                     font-family: 'Courier New', Courier, monospace;
                     font-size: 0.85em;
                   }
-                  /* Block code (diagrams) */
                   .prose pre {
                     background: #09090b !important;
                     border: 1px solid rgba(255, 255, 255, 0.08);
                     border-radius: 0.75rem;
                     padding: 2rem;
-                    box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.5);
                     overflow-x: auto;
                     margin: 2.5rem 0;
-                    text-align: center;
+                    text-align: left;
                   }
                   .prose pre code {
                     display: inline-block;
@@ -254,16 +298,22 @@ export default function ProjectModal({ isOpen, onClose, project, title }) {
                     font-size: 0.85rem;
                     line-height: 1.4;
                     letter-spacing: 0 !important;
+                    white-space: pre !important;
                     text-shadow: 0 0 2px rgba(255,255,255,0.1);
                   }
                   @media (max-width: 768px) {
                     .prose pre {
-                      padding: 1rem;
-                      overflow-x: hidden;
+                      padding: 1.25rem;
+                      overflow-x: auto;
+                      -webkit-overflow-scrolling: touch;
+                      margin-left: 0;
+                      margin-right: 0;
+                      width: 100%;
+                      border-radius: 0.5rem;
                     }
                     .prose pre code {
-                      font-size: min(2.1vw, 12px);
-                      line-height: 1.2;
+                      font-size: 7.5px;
+                      line-height: 1.3;
                     }
                   }
                   .custom-scrollbar::-webkit-scrollbar {
@@ -320,6 +370,7 @@ export default function ProjectModal({ isOpen, onClose, project, title }) {
             {/* Footer gradient fade */}
             <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#0a0a0c] to-transparent pointer-events-none" />
           </motion.div>
+
         </motion.div>
       )}
     </AnimatePresence>
