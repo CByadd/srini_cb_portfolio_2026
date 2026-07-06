@@ -11,10 +11,44 @@ export default function About() {
   const blob2Ref = useRef(null)
   const cardRef = useRef(null)
   const glowRef = useRef(null)
+  const avatarContainerRef = useRef(null)
+  const avatarImgRef = useRef(null)
 
   // Floating background blobs matching Hero styling
   useEffect(() => {
     const ctx = gsap.context(() => {
+
+      // Mobile only Parallax and Grayscale to Color Reveal
+      const mm = gsap.matchMedia()
+      mm.add("(max-width: 767px)", () => {
+        gsap.set(avatarContainerRef.current, { y: 0 })
+
+        // 1. Entrance: Fade in and Colorize (No parallax overlap)
+        const enterTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: avatarContainerRef.current,
+            start: 'top 90%',
+            end: 'top 55%', // finishes fading in very early
+            scrub: true
+          }
+        })
+        
+        enterTl.fromTo(avatarContainerRef.current, { opacity: 0 }, { opacity: 1 }, 0)
+        enterTl.fromTo(avatarImgRef.current, { filter: 'grayscale(100%)' }, { filter: 'grayscale(0%)' }, 0)
+
+        // 2. Exit: Parallax down (behind text), fade out, and turn grayscale
+        const exitTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: avatarContainerRef.current,
+            start: 'top 15%', // starts exiting very late
+            end: 'bottom top',
+            scrub: true
+          }
+        })
+
+        exitTl.to(avatarContainerRef.current, { y: 150, opacity: 0 }, 0)
+        exitTl.to(avatarImgRef.current, { filter: 'grayscale(100%)' }, 0)
+      })
 
 
       // Entrance animations for content inside About
@@ -68,16 +102,27 @@ export default function About() {
       duration: 0.3,
     })
     gsap.to(glowRef.current, {
-      x: x * 0.4,
-      y: y * 0.4,
+      x: x * 0.3,
+      y: y * 0.3,
       opacity: 0.8,
-      duration: 0.3,
+      duration: 0.4
     })
   }
 
   const handleMouseLeave = () => {
+    if (!cardRef.current) return
     gsap.to(cardRef.current, { rotateX: 0, rotateY: 0, ease: 'power2.out', duration: 0.6 })
-    gsap.to(glowRef.current, { x: 0, y: 0, opacity: 0.35, duration: 0.6 })
+    gsap.to(glowRef.current, { x: 0, y: 0, opacity: 0, duration: 0.6 })
+  }
+
+  // Flashlight hover reveal for Avatar
+  const handleAvatarMouseMove = (e) => {
+    if (!avatarContainerRef.current) return
+    const rect = avatarContainerRef.current.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    avatarContainerRef.current.style.setProperty('--mouse-x', `${x}px`)
+    avatarContainerRef.current.style.setProperty('--mouse-y', `${y}px`)
   }
 
   const skills = [
@@ -157,7 +202,7 @@ export default function About() {
       </div>
 
       {/* Header Info */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8 mt-12 mb-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col gap-10 mb-16">
         <div className="about-reveal">
           <div className="flex items-center gap-2 mb-3">
             <span
@@ -183,22 +228,62 @@ export default function About() {
           </h2>
         </div>
 
-        <div className="about-reveal max-w-xl">
-          <p
-            className="text-[11px] tracking-wider text-zinc-400 uppercase mb-2"
-            style={{ fontFamily: 'var(--font-mono)' }}
+        <div className="about-reveal w-full max-w-5xl mx-auto flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+          <div 
+            ref={avatarContainerRef}
+            onMouseMove={handleAvatarMouseMove}
+            className="w-full max-w-[280px] aspect-[3/4] md:max-w-none md:w-80 md:aspect-auto md:h-96 shrink-0 rounded-2xl overflow-hidden border border-zinc-800/60 shadow-2xl group cursor-crosshair relative bg-zinc-950"
           >
-            Mission &amp; Philosophy
-          </p>
-          <p className="text-lg text-zinc-300 font-light leading-relaxed m-0" style={{ fontFamily: 'var(--font-display)' }}>
-            I bridges the gap between clean engineering and highly premium visual arts. Building high-performance websites with fluid physics-based interactive animations is my core focus.
-          </p>
+            {/* Animated Gradient Background */}
+            <div 
+              className="absolute inset-0 opacity-60 group-hover:opacity-100 transition-opacity duration-700 z-0"
+              style={{
+                background: 'linear-gradient(45deg, var(--accent), #7b2cbf, #00d2ff, var(--accent))',
+                backgroundSize: '300% 300%',
+                animation: 'gradientXY 8s ease infinite'
+              }}
+            />
+
+            {/* Base Image (Grayscale on Desktop) */}
+            <img 
+              ref={avatarImgRef}
+              src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1783375522/Portfolio/i6hetfmrauddu4v931s8.png" 
+              alt="Srinivash R.T" 
+              className="absolute inset-0 w-full h-full object-cover md:grayscale transition-transform duration-700 z-10 group-hover:scale-105"
+            />
+
+            {/* Flashlight Color Reveal (Desktop Only) */}
+            <img 
+              src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1783375522/Portfolio/i6hetfmrauddu4v931s8.png" 
+              alt="Srinivash R.T Color Reveal" 
+              className="hidden md:block absolute inset-0 w-full h-full object-cover z-20 transition-all duration-300 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:scale-105"
+              style={{
+                WebkitMaskImage: 'radial-gradient(circle 120px at var(--mouse-x, -200px) var(--mouse-y, -200px), black 0%, transparent 100%)',
+                maskImage: 'radial-gradient(circle 120px at var(--mouse-x, -200px) var(--mouse-y, -200px), black 0%, transparent 100%)',
+              }}
+            />
+          </div>
+
+          <div className="flex-1 flex flex-col justify-center text-center md:text-left relative z-20 drop-shadow-lg md:drop-shadow-none">
+            <p
+              className="text-xs md:text-sm tracking-wider text-zinc-400 uppercase mb-4"
+              style={{ fontFamily: 'var(--font-mono)' }}
+            >
+              Mission &amp; Philosophy
+            </p>
+            <p className="text-lg md:text-2xl text-zinc-300 font-light leading-relaxed m-0" style={{ fontFamily: 'var(--font-display)' }}>
+              I'm Srinivash R.T, a Full Stack Developer based in Salem, India. I believe great software comes from engineering, not shortcuts. AI is part of my workflow, but every solution is built with thoughtful architecture, maintainable code, and attention to detail.
+            </p>
+            <p className="text-lg md:text-2xl mt-4 text-zinc-300 font-light leading-relaxed m-0" style={{ fontFamily: 'var(--font-display)' }}>
+              I've successfully delivered <span className="text-white font-medium">4+</span> production projects that are actively used in real-world environments.
+            </p>
+          </div>
         </div>
       </div>
 
       {/* Main Content Grid: Bio Card & Skills Grid */}
       <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-auto">
-        
+
         {/* Left Column: Glassmorphic Bio Card (5 cols) */}
         <div className="about-reveal lg:col-span-5 flex justify-center lg:justify-start" style={{ perspective: '1200px' }}>
           <div
@@ -259,7 +344,7 @@ export default function About() {
                   className="text-2xl font-black uppercase text-white tracking-wide mb-3"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  Creative <br/>Front-end Developer
+                  Creative <br />Front-end Developer
                 </h3>
                 <p className="text-sm text-zinc-400 font-light leading-relaxed">
                   Based in Kabul, developing high-end interactive systems. I love turning complex logic into aesthetic fluid experiences.

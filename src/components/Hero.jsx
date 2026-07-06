@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 function ScramblerLetter({ letter, index, accent }) {
   const [displayLetter, setDisplayLetter] = useState(letter)
   const [particles, setParticles] = useState([])
-  
+
   const handleMouseEnter = () => {
     let count = 0
     const interval = setInterval(() => {
@@ -17,7 +17,7 @@ function ScramblerLetter({ letter, index, accent }) {
         setDisplayLetter(letter)
       }
     }, 45)
-    
+
     const newParticles = Array.from({ length: 6 }).map(() => {
       const angle = Math.random() * Math.PI * 2
       const distance = Math.random() * 50 + 20
@@ -29,7 +29,7 @@ function ScramblerLetter({ letter, index, accent }) {
     })
     setParticles(newParticles)
   }
-  
+
   return (
     <motion.span
       className="inline-block relative cursor-pointer select-none"
@@ -50,7 +50,7 @@ function ScramblerLetter({ letter, index, accent }) {
       }}
     >
       {displayLetter}
-      
+
       {particles.map((p) => (
         <span
           key={p.id}
@@ -105,11 +105,11 @@ export default function Hero() {
 
       tl.from('.hero-logo', { opacity: 0, y: -20, duration: 0.6 })
         .from('.watermark-char', { opacity: 0, scale: 0.9, y: 15, stagger: 0.07, duration: 0.8 }, '-=0.4')
-        .from('.hero-tag',   { opacity: 0, x: -30, duration: 0.6 }, '-=0.6')
-        .from('.hero-name',  { opacity: 0, x: -40, duration: 0.7 }, '-=0.4')
-        .from('.hero-card',  { opacity: 0, y: 40,  duration: 0.8 }, '-=0.5')
-        .from('.hero-roles', { opacity: 0, x:  40, duration: 0.7 }, '-=0.6')
-        .from('.hero-footer',{ opacity: 0, y:  20, duration: 0.5 }, '-=0.3')
+        .from('.hero-tag', { opacity: 0, x: -30, duration: 0.6 }, '-=0.6')
+        .from('.hero-name', { opacity: 0, x: -40, duration: 0.7 }, '-=0.4')
+        .from('.hero-card', { opacity: 0, y: 40, duration: 0.8 }, '-=0.5')
+        .from('.hero-roles', { opacity: 0, x: 40, duration: 0.7 }, '-=0.6')
+        .from('.hero-footer', { opacity: 0, y: 20, duration: 0.5 }, '-=0.3')
 
       // Faint organic wandering for background glow blobs
       gsap.to(blob1Ref.current, {
@@ -138,12 +138,12 @@ export default function Hero() {
   const handleMouseMove = (e) => {
     if (!cardRef.current) return
     const rect = cardRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width  / 2
-    const y = e.clientY - rect.top  - rect.height / 2
+    const x = e.clientX - rect.left - rect.width / 2
+    const y = e.clientY - rect.top - rect.height / 2
 
     gsap.to(cardRef.current, {
       rotateX: -y / 15,
-      rotateY:  x / 15,
+      rotateY: x / 15,
       transformPerspective: 1000,
       ease: 'power1.out',
       duration: 0.3,
@@ -207,24 +207,21 @@ export default function Hero() {
       </div>
 
       {/* ── Logo ────────────────────────────────────────────────────────── */}
-      <div className="hero-logo absolute top-8 left-8 z-20">
-
-
-        <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1779979756/tas0rjthvcud4zyj8mwj.png" alt="logo" className="w-18 h-18  " />
+      <div className="hero-logo absolute top-8 left-8 md:top-[3vw] md:left-[3vw] z-20">
+        <img src="https://res.cloudinary.com/dvmuf6jfj/image/upload/v1779979756/tas0rjthvcud4zyj8mwj.png" alt="logo" className="w-18 h-18 md:w-[6vw] md:h-[6vw] object-contain" />
       </div>
 
       {/* ── Top Right Roles ─────────────────────────────────────────────── */}
-      <div className="hero-roles absolute top-8 right-8 text-center z-20 flex flex-col gap-4 items-center">
-        {/* Developer */}
+      <div className="hero-roles absolute top-8 right-8 md:top-[3vw] md:right-[3vw] text-center z-20 flex flex-col gap-4 md:gap-[1vw] items-center">
         <div className="text-left">
           <span
-            className="text-[10px] tracking-widest block mb-1"
+            className="text-[10px] md:text-[0.8vw] tracking-widest block mb-1 md:mb-[0.2vw]"
             style={{ fontFamily: "var(--font-mono)", color: 'var(--accent)' }}
           >
             01
           </span>
           <h2
-            className="text-4xl md:text-[56px] lg:text-[72px] font-black leading-none tracking-tight uppercase text-white m-0"
+            className="text-4xl md:text-[5vw] font-black leading-none tracking-tight uppercase text-white m-0"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Develop<span className="neon-text" style={{ color: 'var(--accent)' }}>er</span>
@@ -234,12 +231,12 @@ export default function Hero() {
         {/* Animator */}
         <div className="text-left">
           <span
-            className="text-[10px] tracking-widest block mb-1"
+            className="text-[10px] md:text-[0.8vw] tracking-widest block mb-1 md:mb-[0.2vw]"
             style={{ fontFamily: "var(--font-mono)", color: 'var(--accent)' }}
           >
             02
           </span>
-          <h3 className="text-3xl md:text-[40px] lg:text-[50px] font-black leading-none tracking-tight uppercase text-white m-0 flex items-center gap-2">
+          <h3 className="text-3xl md:text-[3.5vw] font-black leading-none tracking-tight uppercase text-white m-0 flex items-center gap-2 md:gap-[0.5vw]">
             <span
               className="font-light"
               style={{ fontStyle: 'italic', color: 'var(--accent)' }}
@@ -261,12 +258,12 @@ export default function Hero() {
       </div>
 
       {/* ── Name — desktop only absolute block ── */}
-      <div className="hero-name-container hidden md:flex absolute left-8 z-20 flex-col items-start pl-4
+      <div className="hero-name-container hidden md:flex absolute left-8 md:left-[3vw] z-20 flex-col items-start pl-4 md:pl-[1vw]
         md:top-1/2 md:-translate-y-1/2">
         {/* "Hi, my name is" tag */}
-        <div className="hero-tag flex items-center gap-2 mb-4">
+        <div className="hero-tag flex items-center gap-2 md:gap-[0.5vw] mb-4 md:mb-[1vw]">
           <span
-            className="w-2 h-2 rounded-full"
+            className="w-2 h-2 md:w-[0.6vw] md:h-[0.6vw] rounded-full"
             style={{
               background: 'var(--accent)',
               boxShadow: '0 0 8px var(--accent), 0 0 20px rgba(var(--accent-rgb),0.3)',
@@ -274,7 +271,7 @@ export default function Hero() {
             }}
           />
           <span
-            className="text-[10px] tracking-[0.18em] text-zinc-500 uppercase"
+            className="text-[10px] md:text-[0.7vw] tracking-[0.18em] text-zinc-500 uppercase"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             Hi, my name is
@@ -283,7 +280,7 @@ export default function Hero() {
 
         {/* Name */}
         <h1
-          className="hero-name text-5xl md:text-[64px] font-black leading-[0.92] tracking-tighter uppercase text-white m-0 flex flex-col"
+          className="hero-name text-5xl md:text-[4.5vw] font-black leading-[0.92] tracking-tighter uppercase text-white m-0 flex flex-col"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           <KineticTitle
@@ -301,7 +298,7 @@ export default function Hero() {
       </div>
 
       {/* ── Main Layout (Centered Card only) ─────────────────────────── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-center mt-32 mb-auto min-h-[450px]">
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-center mt-32 md:mt-0 mb-auto min-h-[450px] md:min-h-0 md:h-[100dvh]">
 
         {/* Center — Portrait card */}
         <div className="hero-card relative z-10 flex justify-center" style={{ perspective: '1200px' }}>
@@ -310,8 +307,8 @@ export default function Hero() {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             className="
-              relative w-[280px] h-[360px] md:w-[320px] md:h-[410px]
-              rounded-[20px] overflow-hidden cursor-pointer
+              relative w-[280px] h-[360px] md:w-[22vw] md:h-[28vw]
+              rounded-[20px] md:rounded-[1.5vw] overflow-hidden cursor-pointer
               flex items-center justify-center group transform-gpu
               corner-accents
             "
@@ -365,9 +362,10 @@ export default function Hero() {
       </div>
 
       {/* ── Footer ──────────────────────────────────────────────────────── */}
-      <div className="hero-footer relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end w-full pt-8 gap-6"
+      <div className="hero-footer relative md:absolute md:bottom-[3vw] md:left-[3vw] md:right-[3vw] md:w-auto z-10 flex flex-col md:flex-row justify-between items-start md:items-end w-full pt-8 md:pt-0 gap-6 md:gap-0"
         style={{ borderTop: '1px solid rgba(var(--accent-rgb),0.06)' }}
       >
+        {/* Border line for desktop explicitly absolute if needed, or remove border on desktop since they want it clean */}
 
         {/* Status */}
         <div>
@@ -408,27 +406,27 @@ export default function Hero() {
           </div>
 
           <span
-            className="text-[10px] tracking-[0.18em] text-zinc-500 uppercase block mb-2"
+            className="text-[10px] md:text-[0.7vw] tracking-[0.18em] text-zinc-500 uppercase block mb-2 md:mb-[0.5vw]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             Current Status
           </span>
-          <p className="text-base font-semibold text-white m-0 flex items-center gap-1.5" style={{ fontFamily: 'var(--font-display)' }}>
+          <p className="text-base md:text-[1.1vw] font-semibold text-white m-0 flex items-center gap-1.5 md:gap-[0.4vw]" style={{ fontFamily: 'var(--font-display)' }}>
             Available for{' '}
             <span className="neon-text-subtle" style={{ color: 'var(--accent)' }}>Projects</span>
           </p>
         </div>
 
         {/* CTA */}
-        <div className="flex items-center gap-4 cursor-pointer group">
+        <div className="flex items-center gap-4 md:gap-[1vw] cursor-pointer group md:mr-[6vw]">
           <div className="text-right">
             <span
-              className="text-[10px] tracking-[0.18em] text-zinc-500 uppercase block mb-2"
+              className="text-[10px] md:text-[0.7vw] tracking-[0.18em] text-zinc-500 uppercase block mb-2 md:mb-[0.5vw]"
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               Get in touch
             </span>
-            <p className="text-lg font-black tracking-wider text-white m-0" style={{ fontFamily: 'var(--font-display)' }}>
+            <p className="text-lg md:text-[1.25vw] font-black tracking-wider text-white m-0" style={{ fontFamily: 'var(--font-display)' }}>
               Let's Talk
             </p>
           </div>
@@ -436,7 +434,7 @@ export default function Hero() {
           <button
             aria-label="Let's talk"
             className="
-              magnetic-btn w-11 h-11 rounded-full
+              magnetic-btn w-11 h-11 md:w-[3vw] md:h-[3vw] rounded-full
               flex items-center justify-center border-none cursor-pointer
               transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
               group-hover:scale-110 group-hover:rotate-45
@@ -469,7 +467,7 @@ export default function Hero() {
       {/* ── Vertical ribbon ─────────────────────────────────────────────── */}
       <div
         aria-hidden="true"
-        className="absolute right-14 bottom-20 origin-right rotate-90 pointer-events-none z-10 text-[20px] font-semibold tracking-[0.35em] uppercase whitespace-nowrap items-center"
+        className="absolute right-14 bottom-20 md:right-[2vw] md:bottom-[6vw] origin-right rotate-90 pointer-events-none z-10 text-[20px] md:text-[1.4vw] font-semibold tracking-[0.35em] uppercase whitespace-nowrap items-center"
         style={{ fontFamily: 'var(--font-mono)' }}
       >
         <span

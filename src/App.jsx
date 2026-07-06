@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import Hero from './components/Hero'
 import About from './components/About'
+import Quote from './components/Quote'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
@@ -172,7 +173,11 @@ function App() {
     const ctx = gsap.context(() => {
       const sections = gsap.utils.toArray('section, footer')
       
+      let pastProjects = false
+
       sections.forEach((sec) => {
+        if (pastProjects) return
+
         ScrollTrigger.create({
           trigger: sec,
           start: 'top bottom',
@@ -184,6 +189,10 @@ function App() {
             ease: 'sine.inOut'                // Very smooth, non-aggressive ease
           }
         })
+
+        if (sec.id === 'projects') {
+          pastProjects = true
+        }
       })
     })
 
@@ -257,6 +266,7 @@ function App() {
       <div ref={contentRef} style={{ opacity: 0 }}>
         <Hero />
         <About />
+        <Quote />
         <Skills />
         <Projects />
         <Experience />

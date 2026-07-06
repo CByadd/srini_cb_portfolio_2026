@@ -86,7 +86,15 @@ body {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 html.lenis, html.lenis body {
-  height: auto;
+  margin: 0;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+@keyframes gradientXY {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .lenis.lenis-smooth {
@@ -132,6 +140,25 @@ html.lenis, html.lenis body {
 @keyframes gradientShift {
   0% { background-position: 0% 50%, 0px 0px; }
   100% { background-position: 100% 50%, 120px 120px; }
+}
+
+@keyframes glitch-flicker {
+  0% { opacity: 1; }
+  2% { opacity: 0.4; text-shadow: none; }
+  3% { opacity: 1; }
+  20% { opacity: 1; }
+  21% { opacity: 0.2; text-shadow: none; }
+  23% { opacity: 1; }
+  25% { opacity: 0.8; }
+  26% { opacity: 1; }
+  60% { opacity: 1; }
+  61% { opacity: 0.5; }
+  62% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.animate-flicker {
+  animation: glitch-flicker 5s infinite;
 }
 
 .modal-overlay-animated {

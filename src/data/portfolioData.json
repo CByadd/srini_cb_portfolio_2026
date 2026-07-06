@@ -158,39 +158,39 @@
     }
   ],
   "experiences": [
-    {
-      "year": "2023",
-      "title": "Junior Developer",
-      "company": "StartupGrid",
-      "desc": "Built and shipped multiple MVPs across fintech, healthtech, and e-commerce sectors. Rapid prototyping and iterative development in fast-paced startup environments.",
-      "tags": ["React", "Firebase", "Tailwind", "REST APIs"],
-      "colorType": "cyan"
-    },
-    {
-      "year": "2024",
-      "title": "Full Stack Developer",
-      "company": "CloudSync Inc.",
-      "desc": "Developed scalable microservices and responsive frontends for a cloud infrastructure management platform serving thousands of enterprise clients.",
-      "tags": ["Next.js", "Node.js", "PostgreSQL", "Docker"],
-      "colorType": "accent"
-    },
-    {
-      "year": "2025",
-      "title": "Creative Developer",
-      "company": "Pixel Forge Studio",
-      "desc": "Crafted award-winning interactive web experiences with physics-based animations, 3D environments, and cinematic scroll-driven narratives for premium brands.",
-      "tags": ["Three.js", "GSAP", "WebGL", "Framer Motion"],
-      "colorType": "cyan"
-    },
-    {
-      "year": "2026 — Present",
-      "title": "Senior Frontend Engineer",
-      "company": "NovaTech Labs",
-      "desc": "Leading the frontend architecture for an AI-powered SaaS platform. Building real-time dashboards, interactive data visualizations, and enterprise-grade component libraries.",
-      "tags": ["React", "TypeScript", "D3.js", "GraphQL"],
-      "colorType": "accent"
-    }
-  ],
+  {
+    "year": "2023",
+    "title": "Software Developer",
+    "company": "Personal Projects",
+    "desc": "Started my development journey by building hobby projects and creating exclusive software for my school. Developed a quiz and examination platform used to conduct objective tests for students.",
+    "tags": ["HTML", "CSS", "JavaScript", "Firebase"],
+    "colorType": "cyan"
+  },
+  {
+    "year": "2024",
+    "title": "Freelance Web Developer",
+    "company": "Independent",
+    "desc": "Started freelancing by building business websites, portfolio sites, product showcases, and e-commerce solutions while collaborating directly with clients.",
+    "tags": ["React", "Tailwind CSS", "Firebase", "REST APIs"],
+    "colorType": "accent"
+  },
+  {
+    "year": "2025",
+    "title": "Full Stack Developer",
+    "company": "Adscape",
+    "desc": "Worked as a Full Stack Developer, delivering production-ready web applications and custom CMS platforms. Built scalable frontend and backend systems, integrated databases and APIs, and developed solutions using the WhatsApp Business API for business automation.",
+    "tags": ["React", "Node.js", "MongoDB", "PostgreSQL"],
+    "colorType": "cyan"
+  },
+  {
+    "year": "2026 — Present",
+    "title": "Full Stack Engineer",
+    "company": "Production Products",
+    "desc": "Expanded into cross-platform engineering by developing Raspberry Pi kiosk operating systems, Android applications, and enterprise SaaS products including ConvoBox, Well2Day, and Duffy's Furniture. Focused on scalable architectures, real-time systems, and production deployments.",
+    "tags": ["Linux", "Raspberry Pi", "Android", "Socket.io"],
+    "colorType": "accent"
+  }
+],
   "services": [
     {
       "num": "01",
