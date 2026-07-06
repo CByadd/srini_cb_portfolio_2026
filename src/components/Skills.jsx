@@ -359,7 +359,7 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
       tCtx.closePath()
       tCtx.fill()
       tCtx.stroke()
-    } else if (activeShape === 'React / Next.js' || activeShape === 'React Native Systems') {
+    } else if (activeShape === 'React / Next.js') {
       tCtx.lineWidth = size * 0.04
       tCtx.beginPath(); tCtx.ellipse(cx, cy, size*0.45, size*0.15, 0, 0, Math.PI*2); tCtx.stroke();
       tCtx.beginPath(); tCtx.ellipse(cx, cy, size*0.45, size*0.15, Math.PI/3, 0, Math.PI*2); tCtx.stroke();
@@ -386,7 +386,7 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
       for (let i = 0; i < 6; i++) {
         tCtx.beginPath(); tCtx.arc(cx + size*0.45 * Math.cos(i * Math.PI / 3), cy + size*0.45 * Math.sin(i * Math.PI / 3), size*0.06, 0, Math.PI*2); tCtx.fill();
       }
-    } else if (activeShape === 'Tailwind / Vanilla CSS' || activeShape === 'Mobile UX Physics') {
+    } else if (activeShape === 'Tailwind / Vanilla CSS') {
       tCtx.lineWidth = size * 0.08
       tCtx.lineCap = 'round'
       tCtx.lineJoin = 'round'
@@ -422,7 +422,7 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
         tCtx.beginPath(); tCtx.arc(cx - w/2 + size*0.25, yOffset + size*0.1, size*0.02, 0, Math.PI*2); tCtx.fill();
         tCtx.beginPath(); tCtx.arc(cx - w/2 + size*0.33, yOffset + size*0.1, size*0.02, 0, Math.PI*2); tCtx.fill();
       }
-    } else if (activeShape === 'Android Java / Kotlin' || activeShape === 'Flutter Applications') {
+    } else if (activeShape === 'Android Java / Kotlin') {
       const w = size * 0.5
       tCtx.beginPath(); tCtx.arc(cx, cy - size*0.1, w/2, Math.PI, 0); tCtx.fill();
       tCtx.globalCompositeOperation = 'destination-out'
@@ -437,6 +437,92 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
       tCtx.beginPath(); tCtx.roundRect(cx + w/2 + size*0.04, cy - size*0.05, size*0.08, size*0.35, size*0.04); tCtx.fill();
       tCtx.beginPath(); tCtx.roundRect(cx - size*0.15, cy + size*0.35, size*0.08, size*0.15, size*0.04); tCtx.fill();
       tCtx.beginPath(); tCtx.roundRect(cx + size*0.07, cy + size*0.35, size*0.08, size*0.15, size*0.04); tCtx.fill();
+    } else if (activeShape === 'Flutter Applications') {
+      tCtx.lineWidth = size * 0.04
+      tCtx.lineJoin = 'round'
+      
+      // Upper diagonal shape
+      tCtx.beginPath()
+      tCtx.moveTo(cx - size*0.2, cy - size*0.1)
+      tCtx.lineTo(cx + size*0.1, cy - size*0.4)
+      tCtx.lineTo(cx + size*0.3, cy - size*0.4)
+      tCtx.lineTo(cx - size*0.05, cy - size*0.05)
+      tCtx.closePath()
+      tCtx.fill()
+
+      // Lower diamond
+      tCtx.beginPath()
+      tCtx.moveTo(cx - size*0.1, cy + size*0.1)
+      tCtx.lineTo(cx + size*0.1, cy + size*0.3)
+      tCtx.lineTo(cx + size*0.3, cy + size*0.3)
+      tCtx.lineTo(cx + size*0.1, cy + size*0.1)
+      tCtx.closePath()
+      tCtx.fill()
+
+      // Connecting middle
+      tCtx.beginPath()
+      tCtx.moveTo(cx - size*0.25, cy + size*0.05)
+      tCtx.lineTo(cx - size*0.05, cy + size*0.25)
+      tCtx.lineTo(cx + size*0.1, cy + size*0.1)
+      tCtx.lineTo(cx - size*0.1, cy - size*0.1)
+      tCtx.closePath()
+      tCtx.fill()
+    } else if (activeShape === 'React Native Systems') {
+      // Smartphone Frame
+      const w = size * 0.5
+      const h = size * 0.95
+      tCtx.lineWidth = size * 0.04
+      tCtx.beginPath()
+      tCtx.roundRect(cx - w/2, cy - h/2, w, h, size*0.06)
+      tCtx.stroke()
+      
+      // Screen inside
+      tCtx.lineWidth = size * 0.02
+      tCtx.beginPath()
+      tCtx.roundRect(cx - w/2 + size*0.05, cy - h/2 + size*0.1, w - size*0.1, h - size*0.2, size*0.02)
+      tCtx.stroke()
+      
+      // React atom in center of screen
+      tCtx.lineWidth = size * 0.015
+      tCtx.beginPath(); tCtx.ellipse(cx, cy, size*0.15, size*0.05, 0, 0, Math.PI*2); tCtx.stroke();
+      tCtx.beginPath(); tCtx.ellipse(cx, cy, size*0.15, size*0.05, Math.PI/3, 0, Math.PI*2); tCtx.stroke();
+      tCtx.beginPath(); tCtx.ellipse(cx, cy, size*0.15, size*0.05, -Math.PI/3, 0, Math.PI*2); tCtx.stroke();
+      tCtx.beginPath(); tCtx.arc(cx, cy, size*0.025, 0, Math.PI*2); tCtx.fill();
+    } else if (activeShape === 'Mobile UX Physics') {
+      tCtx.lineWidth = size * 0.03
+      tCtx.lineCap = 'round'
+      tCtx.lineJoin = 'round'
+      
+      // Phone frame
+      const w = size * 0.6
+      const h = size * 0.8
+      tCtx.beginPath()
+      tCtx.roundRect(cx - w/2, cy - h/2, w, h, size*0.05)
+      tCtx.stroke()
+      
+      // Interactive element (card) pulled down (physics stretch)
+      tCtx.beginPath()
+      tCtx.roundRect(cx - size*0.2, cy - size*0.2, size*0.4, size*0.3, size*0.04)
+      tCtx.stroke()
+      
+      // Spring connecting top of frame to card
+      tCtx.lineWidth = size * 0.015
+      tCtx.beginPath()
+      tCtx.moveTo(cx, cy - h/2)
+      tCtx.lineTo(cx, cy - size*0.35)
+      tCtx.lineTo(cx - size*0.05, cy - size*0.3)
+      tCtx.lineTo(cx + size*0.05, cy - size*0.25)
+      tCtx.lineTo(cx, cy - size*0.2)
+      tCtx.stroke()
+      
+      // Touch indicator (ripple / circle at bottom of card)
+      tCtx.beginPath()
+      tCtx.arc(cx, cy + size*0.1, size*0.05, 0, Math.PI*2)
+      tCtx.fill()
+      
+      tCtx.beginPath()
+      tCtx.arc(cx, cy + size*0.1, size*0.12, 0, Math.PI*2)
+      tCtx.stroke()
     } else if (activeShape === 'C++ Native Desktop Apps') {
       // Native App Window GUI
       const w = size * 0.8
@@ -481,51 +567,56 @@ function ParticleShapeCanvas({ shapeType, hoveredSkill, scrollProgress, activeCa
          tCtx.beginPath(); tCtx.moveTo(cx + chipSize/2, cy + offset); tCtx.lineTo(cx + chipSize/2 + size*0.1, cy + offset); tCtx.stroke();
       }
     } else if (activeShape === 'Win32 / Core Graphics') {
-      // Classic Windows Logo in perspective (Universally known for Win32)
-      const drawPane = (p1, p2, p3, p4) => {
-        tCtx.beginPath()
-        tCtx.moveTo(p1.x, p1.y)
-        tCtx.lineTo(p2.x, p2.y)
-        tCtx.lineTo(p3.x, p3.y)
-        tCtx.lineTo(p4.x, p4.y)
-        tCtx.closePath()
-        tCtx.fill()
+      // GPU / Graphics Card (Perfect for Core Graphics / Hardware Acceleration)
+      const w = size * 0.9
+      const h = size * 0.45
+      tCtx.lineWidth = size * 0.03
+      tCtx.lineJoin = 'round'
+      
+      // Main GPU shroud/board
+      tCtx.beginPath(); tCtx.roundRect(cx - w/2, cy - h/2, w, h, size*0.05); tCtx.stroke();
+      
+      // Geometric shroud accents (cutout lines)
+      tCtx.beginPath(); tCtx.moveTo(cx - w/2, cy - h/2 + size*0.1); tCtx.lineTo(cx - w/2 + size*0.1, cy - h/2); tCtx.stroke();
+      tCtx.beginPath(); tCtx.moveTo(cx + w/2, cy - h/2 + size*0.1); tCtx.lineTo(cx + w/2 - size*0.1, cy - h/2); tCtx.stroke();
+      
+      // Left Cooling Fan
+      tCtx.beginPath(); tCtx.arc(cx - size*0.22, cy, size*0.16, 0, Math.PI*2); tCtx.stroke();
+      tCtx.beginPath(); tCtx.arc(cx - size*0.22, cy, size*0.05, 0, Math.PI*2); tCtx.fill();
+      for (let i = 0; i < 4; i++) {
+        tCtx.beginPath(); tCtx.moveTo(cx - size*0.22 + Math.cos(i*Math.PI/2)*size*0.05, cy + Math.sin(i*Math.PI/2)*size*0.05); 
+        tCtx.lineTo(cx - size*0.22 + Math.cos(i*Math.PI/2)*size*0.16, cy + Math.sin(i*Math.PI/2)*size*0.16); tCtx.stroke();
       }
+
+      // Right Cooling Fan
+      tCtx.beginPath(); tCtx.arc(cx + size*0.22, cy, size*0.16, 0, Math.PI*2); tCtx.stroke();
+      tCtx.beginPath(); tCtx.arc(cx + size*0.22, cy, size*0.05, 0, Math.PI*2); tCtx.fill();
+      for (let i = 0; i < 4; i++) {
+        tCtx.beginPath(); tCtx.moveTo(cx + size*0.22 + Math.cos(i*Math.PI/2)*size*0.05, cy + Math.sin(i*Math.PI/2)*size*0.05); 
+        tCtx.lineTo(cx + size*0.22 + Math.cos(i*Math.PI/2)*size*0.16, cy + Math.sin(i*Math.PI/2)*size*0.16); tCtx.stroke();
+      }
+
+      // Heatpipes (Top)
+      tCtx.lineWidth = size * 0.02
+      tCtx.beginPath(); tCtx.moveTo(cx - size*0.1, cy - h/2); tCtx.lineTo(cx - size*0.1, cy - h/2 - size*0.08); tCtx.stroke();
+      tCtx.beginPath(); tCtx.moveTo(cx, cy - h/2); tCtx.lineTo(cx, cy - h/2 - size*0.08); tCtx.stroke();
+      tCtx.beginPath(); tCtx.moveTo(cx + size*0.1, cy - h/2); tCtx.lineTo(cx + size*0.1, cy - h/2 - size*0.08); tCtx.stroke();
+
+      // PCIe connector (Bottom)
+      tCtx.lineWidth = size * 0.03
+      tCtx.beginPath(); tCtx.rect(cx - size*0.3, cy + h/2, size*0.4, size*0.08); tCtx.stroke();
+      tCtx.beginPath(); tCtx.rect(cx + size*0.15, cy + h/2, size*0.15, size*0.08); tCtx.stroke();
       
-      const gap = size * 0.025
-      const leftX = cx - size*0.35
-      const rightX = cx + size*0.35
-      const midLeftX = cx - gap
-      const midRightX = cx + gap
-      
-      // Top-Left
-      drawPane(
-        {x: leftX, y: cy - size*0.15},
-        {x: midLeftX, y: cy - size*0.22},
-        {x: midLeftX, y: cy - gap},
-        {x: leftX, y: cy - gap}
-      )
-      // Top-Right
-      drawPane(
-        {x: midRightX, y: cy - size*0.23},
-        {x: rightX, y: cy - size*0.32},
-        {x: rightX, y: cy - gap},
-        {x: midRightX, y: cy - gap}
-      )
-      // Bottom-Left
-      drawPane(
-        {x: leftX, y: cy + gap},
-        {x: midLeftX, y: cy + gap},
-        {x: midLeftX, y: cy + size*0.22},
-        {x: leftX, y: cy + size*0.15}
-      )
-      // Bottom-Right
-      drawPane(
-        {x: midRightX, y: cy + gap},
-        {x: rightX, y: cy + gap},
-        {x: rightX, y: cy + size*0.32},
-        {x: midRightX, y: cy + size*0.23}
-      )
+      // PCIe connector pins
+      tCtx.lineWidth = size * 0.015
+      for(let i=0; i<8; i++) {
+        const px = cx - size*0.26 + i * (size*0.32 / 7)
+        tCtx.beginPath(); tCtx.moveTo(px, cy + h/2); tCtx.lineTo(px, cy + h/2 + size*0.08); tCtx.stroke();
+      }
+      for(let i=0; i<3; i++) {
+        const px = cx + size*0.18 + i * (size*0.09 / 2)
+        tCtx.beginPath(); tCtx.moveTo(px, cy + h/2); tCtx.lineTo(px, cy + h/2 + size*0.08); tCtx.stroke();
+      }
     } else if (activeShape === 'DevOps (Azure / AWS)') {
       tCtx.beginPath(); tCtx.arc(cx - size*0.2, cy, size*0.2, 0, Math.PI*2); tCtx.fill();
       tCtx.beginPath(); tCtx.arc(cx + size*0.2, cy, size*0.15, 0, Math.PI*2); tCtx.fill();
@@ -635,18 +726,7 @@ export default function Skills() {
   // Setup GSAP
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Magnetic Snap to Section Top
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top bottom',
-        end: 'top top',
-        snap: {
-          snapTo: [0, 1],
-          duration: { min: 0.15, max: 0.3 },
-          delay: 0,
-          ease: 'power4.inOut'
-        }
-      })
+
 
       const totalPanels = categories.length
       
@@ -715,8 +795,8 @@ export default function Skills() {
       style={{ overflow: 'hidden' }}
     >
       {/* Header fixed to the top left of the pinned section */}
-      <div className="absolute top-8 md:top-32 left-0 w-full z-50 pointer-events-none">
-        <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-start gap-3 md:gap-8">
+      <div className="absolute top-8 md:top-12 left-0 w-full z-50 pointer-events-none px-6 md:px-24">
+        <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-3 md:gap-8">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-full" style={{ background: ACCENT, boxShadow: `0 0 8px ${ACCENT}, 0 0 20px rgba(255, 0, 60, 0.3)`, animation: 'dot-pulse 2s ease-in-out infinite' }} />
@@ -726,9 +806,6 @@ export default function Skills() {
               Sk<span className="neon-text-subtle" style={{ color: ACCENT }}>ills</span>
             </h2>
           </div>
-          <p className="max-w-lg text-zinc-400 font-light text-[11px] md:text-base leading-relaxed md:mt-4 hidden md:block" style={{ fontFamily: 'var(--font-display)' }}>
-            Expertise across full-stack development, cloud architecture, and systems engineering, with a focus on performant, scalable solutions.
-          </p>
         </div>
       </div>
 
@@ -767,7 +844,7 @@ export default function Skills() {
               <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-end md:justify-between gap-4 md:gap-12 h-full pb-8 pt-[55svh] md:pt-0 md:pb-0 md:py-24">
                 
                 {/* Text & Skills Data */}
-                <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto pb-4 md:pb-0">
+                <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto pb-4 md:pb-0 md:pt-28">
                   <span className="text-[10px] md:text-xs font-mono tracking-[0.2em] text-red-500 uppercase mb-2 md:mb-4 block">
                     MODULE 0{idx + 1} // {cat.icon.toUpperCase()} SYSTEM
                   </span>

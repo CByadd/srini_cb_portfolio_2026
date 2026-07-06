@@ -67,18 +67,7 @@ export default function Projects() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Magnetic Snap to Section Top
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top bottom',
-        end: 'top top',
-        snap: {
-          snapTo: [0, 1],
-          duration: { min: 0.15, max: 0.3 },
-          delay: 0,
-          ease: 'power4.inOut'
-        }
-      })
+
 
       const isMobile = window.innerWidth < 768
 
@@ -174,9 +163,6 @@ export default function Projects() {
             Pro<span className="neon-text-subtle" style={{ color: ACCENT }}>jects</span>
           </h2>
         </div>
-        <p className="max-w-lg text-zinc-400 font-light text-[11px] md:text-base leading-relaxed md:mt-4 hidden md:block" style={{ fontFamily: 'var(--font-display)' }}>
-          A curated selection of projects showcasing cinematic web experiences, scalable architectures, and premium interactive design.
-        </p>
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════════

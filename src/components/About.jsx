@@ -15,18 +15,7 @@ export default function About() {
   // Floating background blobs matching Hero styling
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Magnetic Snap to Section Top
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top bottom',
-        end: 'top top',
-        snap: {
-          snapTo: [0, 1],
-          duration: { min: 0.15, max: 0.3 },
-          delay: 0,
-          ease: 'power4.inOut'
-        }
-      })
+
 
       // Entrance animations for content inside About
       gsap.from('.about-reveal', {

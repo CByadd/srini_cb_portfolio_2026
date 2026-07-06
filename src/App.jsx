@@ -165,6 +165,31 @@ function App() {
     }
   }, [loading])
 
+  // Global Smooth Magnetic Snap for all sections
+  useEffect(() => {
+    if (loading) return
+    
+    const ctx = gsap.context(() => {
+      const sections = gsap.utils.toArray('section, footer')
+      
+      sections.forEach((sec) => {
+        ScrollTrigger.create({
+          trigger: sec,
+          start: 'top bottom',
+          end: 'top top',
+          snap: {
+            snapTo: [0, 1],
+            duration: { min: 0.4, max: 0.8 }, // Softer, longer duration
+            delay: 0.15,                      // Slight delay so it doesn't aggressively interrupt active scrolling
+            ease: 'sine.inOut'                // Very smooth, non-aggressive ease
+          }
+        })
+      })
+    })
+
+    return () => ctx.revert()
+  }, [loading])
+
   return (
     <>
       {/* ── Global cinematic background ─────────────────────────────── */}
