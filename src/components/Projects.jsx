@@ -49,7 +49,13 @@ export default function Projects() {
 
   const handleProjectClick = (page) => {
     if (page.projectNum && ['01', '02', '03', '04', '05'].includes(page.projectNum)) {
-      const projectPages = ALL_PAGES.filter(p => p.projectNum === page.projectNum)
+      let projectPages = ALL_PAGES.filter(p => p.projectNum === page.projectNum)
+      
+      // Do not group 3D render pages together, show them individually
+      if (page.projectNum === '05') {
+        projectPages = [page]
+      }
+
       const allImages = []
       projectPages.forEach(p => {
         if (p.leftPageImage) {
@@ -318,7 +324,12 @@ export default function Projects() {
                           <p className="text-[8px] text-zinc-600 uppercase tracking-widest font-mono mb-2">
                             {page.type === 'feature' ? 'Feature Deep Dive' : page.subtitle}
                           </p>
-                          <div className="h-[1px] mb-2" style={{ background: `linear-gradient(to right, ${page.color}50, transparent)` }} />
+                           <div className="h-[1px] mb-2" style={{ background: `linear-gradient(to right, ${page.color}50, transparent)` }} />
+                          {page.quote && (
+                            <p className="text-[10px] text-zinc-300 font-light italic leading-relaxed max-w-sm mb-2 border-l border-zinc-600 pl-2">
+                              "{page.quote}"
+                            </p>
+                          )}
                           <p className="text-[9px] text-zinc-400 font-light leading-relaxed mb-1.5"
                             style={{ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}>{page.desc}</p>
                           <div className="flex flex-wrap gap-1">
@@ -399,6 +410,11 @@ export default function Projects() {
                         </div>
                         <h3 className="text-3xl font-black uppercase text-white tracking-tight leading-none mb-1.5" style={{ fontFamily: 'var(--font-display)' }}>{page.projectTitle}</h3>
                         <p className="text-[9px] text-zinc-400 uppercase tracking-widest font-mono mb-1.5">{page.subtitle}</p>
+                        {page.quote && (
+                          <p className="text-xs text-zinc-300 font-light italic leading-relaxed max-w-sm mb-4 border-l-2 border-zinc-600 pl-3">
+                            "{page.quote}"
+                          </p>
+                        )}
                         <p className="text-xs text-zinc-400 font-light leading-relaxed max-w-sm mb-4 line-clamp-5">{page.desc}</p>
                         <div className="flex flex-wrap gap-1.5">
                           {page.tags?.map((tag, tIdx) => (
@@ -421,6 +437,11 @@ export default function Projects() {
                     <div className="w-full h-full p-12 flex flex-col justify-center bg-zinc-950/50">
                       <span className="text-xs text-zinc-500 uppercase tracking-widest font-mono mb-4">Feature Deep Dive</span>
                       <h3 className="text-4xl font-bold text-white leading-tight mb-4" style={{ fontFamily: 'var(--font-display)' }}>{page.subtitle}</h3>
+                      {page.quote && (
+                        <p className="text-sm text-zinc-300 font-light italic leading-relaxed max-w-sm mb-6 border-l-2 border-zinc-600 pl-4">
+                          "{page.quote}"
+                        </p>
+                      )}
                       <p className="text-sm text-zinc-400 font-light leading-relaxed mb-8">{page.desc}</p>
                       <div className="flex flex-wrap gap-2 mb-auto">
                         {page.tags?.map((tag, tIdx) => (

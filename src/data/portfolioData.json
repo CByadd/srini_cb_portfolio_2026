@@ -137,7 +137,7 @@
         {
           "type": "overview",
           "subtitle": "Blender & Maya 3D Works",
-          "desc": "A collection of 3D models and renders created using Blender and Autodesk Maya. Focuses on photorealistic lighting, material texturing, and complex polygonal modeling.",
+          "desc": "More than just a car render, this project is a study in light, materials, and form. Every reflection, shadow, and surface was carefully engineered to create a cinematic visualization that captures the power, elegance, and emotion of modern automotive design.",
           "tags": ["Blender", "Autodesk Maya", "3D Modeling", "Rendering"],
           "year": "2026",
           "role": "3D Artist"
@@ -145,13 +145,14 @@
         {
           "type": "feature",
           "subtitle": "Wireframe & Final Render",
-          "desc": "Detailed breakdown showing the base polygonal mesh and the final composite render, highlighting the lighting setup and material properties.",
+          "quote":"I will see you in another life, when we are both cats.",
+          "desc": "A visual interpretation of a line that speaks beyond words. This project is based on the Line from Vanilla Sky movie . The clay render reveals the artistic foundation, while the final cinematic render transforms it into an intimate moment filled with warmth, soft light, and quiet emotion.",
           "tags": ["Mesh", "Lighting", "Texturing"]
         },
         {
           "type": "feature",
           "subtitle": "Additional 3D Works",
-          "desc": "Further exploration of 3D environments and assets, emphasizing photorealism and detailed material texturing.",
+          "desc": "A full architectural visualization pipeline, showcasing the journey from Blender scene setup to a polished photorealistic render. Combining precise modeling, physically accurate materials, and cinematic lighting to bring modern interior spaces to life.",
           "tags": ["3D Modeling", "Rendering", "Materials"]
         }
       ]
@@ -192,55 +193,85 @@
   }
 ],
   "services": [
-    {
-      "num": "01",
-      "iconName": "Monitor",
-      "title": "Web Development",
-      "desc": "Building high-performance, scalable web applications with modern frameworks and clean architecture. From single-page apps to full-stack platforms.",
-      "features": ["React / Next.js", "Full-Stack APIs", "Performance Optimization", "Responsive Design"],
-      "colorType": "accent"
-    },
-    {
-      "num": "02",
-      "iconName": "Sparkles",
-      "title": "Creative Animation",
-      "desc": "Designing fluid, physics-based animations and interactive experiences that captivate users and elevate digital products to award-winning standards.",
-      "features": ["GSAP / Framer Motion", "WebGL / Three.js", "Scroll Narratives", "Micro-Interactions"],
-      "colorType": "cyan"
-    },
-    {
-      "num": "03",
-      "iconName": "Palette",
-      "title": "UI/UX Design",
-      "desc": "Crafting intuitive, aesthetically refined interfaces that merge pixel-perfect design fidelity with seamless user journeys and interaction patterns.",
-      "features": ["Figma Prototyping", "Design Systems", "User Research", "Brand Identity"],
-      "colorType": "accent"
-    },
-    {
-      "num": "04",
-      "iconName": "Smartphone",
-      "title": "Mobile Experience",
-      "desc": "Developing cross-platform mobile experiences with native-like performance, adaptive layouts, and touch-optimized interactions.",
-      "features": ["React Native", "PWA", "Adaptive UI", "Touch Gestures"],
-      "colorType": "cyan"
-    },
-    {
-      "num": "05",
-      "iconName": "Rocket",
-      "title": "Technical Consulting",
-      "desc": "Providing strategic technical guidance on architecture decisions, performance auditing, code quality, and technology stack selection.",
-      "features": ["Architecture Review", "Code Audits", "Stack Selection", "Team Mentoring"],
-      "colorType": "accent"
-    },
-    {
-      "num": "06",
-      "iconName": "Code2",
-      "title": "API Development",
-      "desc": "Designing and building robust, well-documented APIs with clean interfaces, proper authentication, and enterprise-grade reliability.",
-      "features": ["RESTful / GraphQL", "Authentication", "Documentation", "Microservices"],
-      "colorType": "cyan"
-    }
-  ],
+  {
+    "num": "01",
+    "iconName": "Monitor",
+    "title": "Full-Stack Development",
+    "desc": "Building fast, scalable, and production-ready web applications with modern technologies, clean architecture, and exceptional user experiences.",
+    "features": [
+      "React / Next.js",
+      "Node.js",
+      "MongoDB / PostgreSQL",
+      "Authentication"
+    ],
+    "colorType": "accent"
+  },
+  {
+    "num": "02",
+    "iconName": "LayoutDashboard",
+    "title": "Modern SaaS Applications",
+    "desc": "Designing and developing scalable SaaS platforms with intuitive dashboards, secure authentication, and enterprise-grade functionality.",
+    "features": [
+      "Admin Dashboards",
+      "CMS Development",
+      "Role-Based Access",
+      "Cloud Deployment"
+    ],
+    "colorType": "cyan"
+  },
+  {
+    "num": "03",
+    "iconName": "Cpu",
+    "title": "Platform Engineering",
+    "desc": "Engineering robust digital platforms that connect APIs, automate workflows, and deliver reliable, scalable business solutions.",
+    "features": [
+      "System Architecture",
+      "API Integration",
+      "Workflow Automation",
+      "Real-Time Systems"
+    ],
+    "colorType": "accent"
+  },
+  {
+    "num": "04",
+    "iconName": "Smartphone",
+    "title": "Mobile Applications",
+    "desc": "Developing responsive, cross-platform mobile applications with native-like performance and seamless user experiences.",
+    "features": [
+      "React Native",
+      "Android",
+      "PWA",
+      "Firebase"
+    ],
+    "colorType": "cyan"
+  },
+  {
+    "num": "05",
+    "iconName": "Sparkles",
+    "title": "Interactive Experiences",
+    "desc": "Crafting immersive digital experiences with fluid animations, smooth interactions, and visually engaging interfaces.",
+    "features": [
+      "GSAP",
+      "Framer Motion",
+      "Three.js",
+      "Micro-Interactions"
+    ],
+    "colorType": "accent"
+  },
+  {
+    "num": "06",
+    "iconName": "Bot",
+    "title": "AI Integration",
+    "desc": "Integrating AI capabilities into modern applications to automate workflows, enhance user experiences, and improve productivity.",
+    "features": [
+      "LLM Integration",
+      "AI Workflows",
+      "Automation",
+      "Custom AI Solutions"
+    ],
+    "colorType": "cyan"
+  }
+],
   "testimonials": [
     {
       "name": "Alex Chen",

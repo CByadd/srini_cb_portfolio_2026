@@ -11,37 +11,46 @@ export default function Quote() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Enter Animation
-      gsap.from(textRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          end: 'center center',
-          scrub: 1, 
-        },
-        y: 80,
-        opacity: 0,
-        scale: 0.9,
-        transformPerspective: 1000,
-        ease: 'power3.out'
-      })
+      // 1. Enter Animation - text rises and fades in
+      //    Using fromTo so it never gets stuck invisible
+      gsap.fromTo(
+        textRef.current,
+        { y: 80, opacity: 0, scale: 0.9, transformPerspective: 1000 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+            end: 'center center',
+            scrub: 1, 
+          },
+        }
+      )
 
       // 2. Pin and Color Fill (Scrubbed with Scroll)
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'center center',
-          end: '+=100%', // Pins for a full viewport height of scroll
+          end: '+=150%', // Pins for 1.5x viewport height (1x for wipe, 0.5x for holding)
           pin: true,
           scrub: true,
+          anticipatePin: 1,
         }
       })
 
       // Animates the clip-path to wipe the colored text over the dark text
       tl.to('.quote-reveal-layer', {
         clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-        ease: 'none'
+        ease: 'none',
+        duration: 1
       })
+      
+      // Add a dummy pause so the fully red text holds on screen while scrolling continues
+      tl.to({}, { duration: 0.5 })
 
     }, sectionRef)
 
@@ -51,10 +60,12 @@ export default function Quote() {
   return (
     <section 
       ref={sectionRef} 
-      className="relative w-full h-[100vh] flex items-center justify-center py-20 px-6 md:px-12 bg-black overflow-hidden"
+      className="relative w-full h-[100svh] flex items-center justify-center py-20 px-6 md:px-12 bg-black z-30 overflow-hidden"
     >
       {/* Red Matrix Background */}
-      <RedMatrix />
+      <div className="absolute inset-0 z-0">
+        <RedMatrix />
+      </div>
 
       {/* Cinematic Background Glow */}
       <div className="absolute inset-0 z-0 opacity-40 pointer-events-none flex items-center justify-center">

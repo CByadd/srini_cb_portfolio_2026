@@ -27,66 +27,143 @@ export default function Experience() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia()
 
+      /* ── DESKTOP ───────────────────────────────────────────────────────── */
+      mm.add('(min-width: 768px)', () => {
 
-      // Header
-      gsap.from('.exp-header', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: 'power3.out',
-      })
-
-      // Timeline beam grows
-      if (beamRef.current) {
-        gsap.fromTo(beamRef.current,
-          { height: '0%' },
-          {
-            height: '100%',
-            scrollTrigger: {
-              trigger: timelineRef.current,
-              start: 'top 70%',
-              end: 'bottom 30%',
-              scrub: 1,
-            },
-            ease: 'none',
-          }
-        )
-      }
-
-      // Cards stagger
-      cardsRef.current.forEach((card, i) => {
-        if (!card) return
-        gsap.from(card, {
+        // Header
+        gsap.from('.exp-header', {
           scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
+            trigger: sectionRef.current,
+            start: 'top 75%',
           },
           opacity: 0,
-          x: i % 2 === 0 ? -50 : 50,
-          y: 30,
-          duration: 0.9,
+          y: 50,
+          duration: 1,
           ease: 'power3.out',
+        })
+
+        // Timeline beam grows
+        if (beamRef.current) {
+          gsap.fromTo(beamRef.current,
+            { height: '0%' },
+            {
+              height: '100%',
+              scrollTrigger: {
+                trigger: timelineRef.current,
+                start: 'top 70%',
+                end: 'bottom 30%',
+                scrub: 1,
+              },
+              ease: 'none',
+            }
+          )
+        }
+
+        // Cards stagger (alternating sides)
+        cardsRef.current.forEach((card, i) => {
+          if (!card) return
+          gsap.from(card, {
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 85%',
+            },
+            opacity: 0,
+            x: i % 2 === 0 ? -50 : 50,
+            y: 30,
+            duration: 0.9,
+            ease: 'power3.out',
+          })
+        })
+
+        // Timeline dots pulse
+        dotsRef.current.forEach((dot, i) => {
+          if (!dot) return
+          gsap.from(dot, {
+            scrollTrigger: {
+              trigger: dot,
+              start: 'top 85%',
+            },
+            scale: 0,
+            opacity: 0,
+            duration: 0.5,
+            delay: i * 0.15,
+            ease: 'back.out(2)',
+          })
         })
       })
 
-      // Timeline dots pulse
-      dotsRef.current.forEach((dot, i) => {
-        if (!dot) return
-        gsap.from(dot, {
+      /* ── MOBILE ────────────────────────────────────────────────────────── */
+      mm.add('(max-width: 767px)', () => {
+
+        // Header
+        gsap.set('.exp-header', { opacity: 0, y: 40 })
+        gsap.to('.exp-header', {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
           scrollTrigger: {
-            trigger: dot,
-            start: 'top 85%',
+            trigger: '.exp-header',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true,
           },
-          scale: 0,
-          opacity: 0,
-          duration: 0.5,
-          delay: i * 0.15,
-          ease: 'back.out(2)',
+        })
+
+        // Beam grows as user scrolls the timeline (scrub is fine — it's just height)
+        if (beamRef.current) {
+          gsap.fromTo(beamRef.current,
+            { height: '0%' },
+            {
+              height: '100%',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: timelineRef.current,
+                start: 'top 80%',
+                end: 'bottom 20%',
+                scrub: 1,
+              },
+            }
+          )
+        }
+
+        // Cards: fade in from left (single-column on mobile)
+        cardsRef.current.forEach((card) => {
+          if (!card) return
+          gsap.set(card, { opacity: 0, x: -40, y: 20 })
+          gsap.to(card, {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+              once: true,
+            },
+          })
+        })
+
+        // Dots: spring pop-in
+        dotsRef.current.forEach((dot) => {
+          if (!dot) return
+          gsap.set(dot, { scale: 0, opacity: 0 })
+          gsap.to(dot, {
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            ease: 'back.out(2)',
+            scrollTrigger: {
+              trigger: dot,
+              start: 'top 92%',
+              toggleActions: 'play none none none',
+              once: true,
+            },
+          })
         })
       })
     }, sectionRef)
@@ -102,7 +179,7 @@ export default function Experience() {
       style={{ borderTop: `1px solid rgba(${ACCENT_RGB}, 0.04)` }}
     >
       {/* Header */}
-      <div className="exp-header relative z-10 w-full max-w-7xl mx-auto mb-20">
+      <div className="exp-header reveal relative z-10 w-full max-w-7xl mx-auto mb-20">
         <div className="flex items-center gap-2 mb-3">
           <span
             className="w-2 h-2 rounded-full"
@@ -143,7 +220,7 @@ export default function Experience() {
             return (
               <div
                 key={i}
-                className={`relative flex flex-col md:flex-row items-start gap-8 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+                className={`reveal relative flex flex-col md:flex-row items-start gap-8 ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
                 {/* Timeline dot */}
                 <div

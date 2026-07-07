@@ -51,30 +51,72 @@ export default function Testimonials() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.test-header', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: 'power3.out',
-      })
+      const mm = gsap.matchMedia()
 
-      cardsRef.current.forEach((card, i) => {
-        if (!card) return
-        gsap.from(card, {
+      /* ── DESKTOP ───────────────────────────────────────────────────────── */
+      mm.add('(min-width: 768px)', () => {
+        gsap.from('.test-header', {
           scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
+            trigger: sectionRef.current,
+            start: 'top 75%',
           },
           opacity: 0,
           y: 50,
-          scale: 0.97,
-          duration: 0.8,
-          delay: i * 0.12,
+          duration: 1,
           ease: 'power3.out',
+        })
+
+        cardsRef.current.forEach((card, i) => {
+          if (!card) return
+          gsap.from(card, {
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+            },
+            opacity: 0,
+            y: 50,
+            scale: 0.97,
+            duration: 0.8,
+            delay: i * 0.12,
+            ease: 'power3.out',
+          })
+        })
+      })
+
+      /* ── MOBILE ────────────────────────────────────────────────────────── */
+      mm.add('(max-width: 767px)', () => {
+        // Header
+        gsap.set('.test-header', { opacity: 0, y: 40 })
+        gsap.to('.test-header', {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.test-header',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        })
+
+        // Cards: individual triggers, no accumulated delay
+        cardsRef.current.forEach((card) => {
+          if (!card) return
+          gsap.set(card, { opacity: 0, y: 55, scale: 0.96 })
+          gsap.to(card, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+              once: true,
+            },
+          })
         })
       })
     }, sectionRef)

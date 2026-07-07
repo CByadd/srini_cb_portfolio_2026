@@ -164,8 +164,8 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100dvh] bg-transparent flex flex-col justify-between p-4 md:p-12 overflow-hidden select-none"
-      style={{ minHeight: 'max(100dvh, 650px)' }}
+      className="relative min-h-[100svh] bg-transparent flex flex-col justify-between p-4 md:p-12 overflow-hidden select-none"
+      style={{ minHeight: 'max(100svh, 650px)' }}
     >
       {/* ── Ambient Background Glow Blobs ────────────────────────── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -302,7 +302,7 @@ export default function Hero() {
       <div className="w-full h-20 sm:h-24 md:hidden shrink-0 pointer-events-none" />
 
       {/* ── Main Layout (Centered Card only) ─────────────────────────── */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex-1 flex flex-col items-center justify-center md:mt-0 min-h-0 md:h-[100dvh]">
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex-1 flex flex-col items-center justify-center md:mt-0 min-h-0 md:h-[100svh]">
 
         {/* Center — Portrait card */}
         <div className="hero-card relative z-10 flex justify-center w-full" style={{ perspective: '1200px' }}>
@@ -422,7 +422,10 @@ export default function Hero() {
         </div>
 
         {/* CTA */}
-        <div className="flex items-center justify-start md:justify-end w-auto mt-2 md:mt-0 gap-3 md:gap-[1vw] cursor-pointer group md:mr-[6vw]">
+        <div 
+          onClick={() => window.open('https://wa.me/919443932288', '_blank')}
+          className="flex items-center justify-start md:justify-end w-auto mt-2 md:mt-0 gap-3 md:gap-[1vw] cursor-pointer group md:mr-[6vw]"
+        >
           <div className="text-left md:text-right">
             <span
               className="text-[9px] md:text-[0.7vw] tracking-[0.18em] text-zinc-500 uppercase block mb-0.5 md:mb-[0.5vw]"

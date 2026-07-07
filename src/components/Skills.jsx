@@ -731,17 +731,19 @@ export default function Skills() {
       const totalPanels = categories.length
       
       const pauseDuration = 0.3 // Shorter pause duration at the end
+      const isMobile = window.innerWidth < 768;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "center center",
           pin: true,
+          anticipatePin: 1,
           scrub: 0.02, // Near instant scrub delay so visual panels snap instantly
           snap: { 
             snapTo: "labels",
-            duration: 0.01, // Flat minimal duration for the actual snap jump
-            delay: 0,
-            ease: "none" // No easing curve, just teleport to the snap point
+            duration: 0.3, // Smooth duration so it doesn't instantly teleport and fight touch
+            delay: 0.1, // Wait for touch momentum to finish before snapping
+            ease: "power1.inOut" // Smooth easing
           },
           end: () => `+=${window.innerWidth < 768 ? window.innerHeight * totalPanels * 1.5 : window.innerWidth * (totalPanels + pauseDuration)}`, // Longer scroll distance on mobile for a 'stronger' anchor
           invalidateOnRefresh: true,
@@ -792,7 +794,7 @@ export default function Skills() {
       id="skills" 
       ref={sectionRef} 
       className="relative h-[100svh] w-full bg-black flex items-center z-20"
-      style={{ overflow: 'hidden' }}
+      style={{ overflow: 'hidden', boxShadow: '0 -20vh 0 0 black, 0 20vh 0 0 black' }}
     >
       {/* Header fixed to the top left of the pinned section */}
       <div className="absolute top-8 md:top-12 left-0 w-full z-50 pointer-events-none px-6 md:px-24">
@@ -841,10 +843,10 @@ export default function Skills() {
             >
               {/* Mobile: column layout — particle sits top via canvas, text content bottom half */}
               {/* Desktop: row layout — text left, particle right */}
-              <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-end md:justify-between gap-4 md:gap-12 h-full pb-8 pt-[55svh] md:pt-0 md:pb-0 md:py-24">
+              <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-end md:justify-between gap-4 md:gap-12 h-full pb-8 md:pt-0 md:pb-0 md:py-24">
                 
                 {/* Text & Skills Data */}
-                <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto pb-4 md:pb-0 md:pt-28">
+                <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto pb-4 md:pb-0 md:pt-28 mt-auto md:mt-0">
                   <span className="text-[10px] md:text-xs font-mono tracking-[0.2em] text-red-500 uppercase mb-2 md:mb-4 block">
                     MODULE 0{idx + 1} // {cat.icon.toUpperCase()} SYSTEM
                   </span>

@@ -52,16 +52,44 @@ export default function About() {
 
 
       // Entrance animations for content inside About
-      gsap.from('.about-reveal', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-        },
-        opacity: 0,
-        y: 40,
-        stagger: 0.15,
-        duration: 1,
-        ease: 'power3.out',
+      const mm2 = gsap.matchMedia()
+
+      mm2.add('(min-width: 768px)', () => {
+        gsap.from('.about-reveal', {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 80%',
+          },
+          opacity: 0,
+          y: 40,
+          stagger: 0.15,
+          duration: 1,
+          ease: 'power3.out',
+        })
+      })
+
+      /* ── MOBILE: per-element scroll reveal ────────────────────────────── */
+      mm2.add('(max-width: 767px)', () => {
+        const revealEls = sectionRef.current
+          ? sectionRef.current.querySelectorAll('.about-reveal')
+          : []
+
+        revealEls.forEach((el, i) => {
+          gsap.set(el, { opacity: 0, y: 35 })
+          gsap.to(el, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            delay: i * 0.08,
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+              once: true,
+            },
+          })
+        })
       })
 
       // Faint organic wandering for background glow blobs
@@ -160,7 +188,7 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative h-[100dvh] bg-transparent flex flex-col justify-between p-8 md:p-12 overflow-hidden select-none"
+      className="relative min-h-[100svh] md:min-h-[100dvh] bg-transparent flex flex-col justify-center py-24 md:py-32 px-6 md:px-12 overflow-hidden select-none"
       style={{ borderTop: '1px solid rgba(var(--accent-rgb),0.04)' }}
     >
       {/* Ambient Background Glow Blobs */}
@@ -202,7 +230,7 @@ export default function About() {
       </div>
 
       {/* Header Info */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col gap-10 mb-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col gap-10">
         <div className="about-reveal">
           <div className="flex items-center gap-2 mb-3">
             <span
@@ -271,7 +299,7 @@ export default function About() {
             >
               Mission &amp; Philosophy
             </p>
-            <p className="text-lg md:text-2xl text-zinc-300 font-light leading-relaxed m-0" style={{ fontFamily: 'var(--font-display)' }}>
+            <p className="text-sm md:text-2xl text-zinc-300 font-light leading-relaxed m-0" style={{ fontFamily: 'var(--font-display)' }}>
               I'm Srinivash R.T, a Full Stack Developer based in Salem, India. I believe great software comes from engineering, not shortcuts. AI is part of my workflow, but every solution is built with thoughtful architecture, maintainable code, and attention to detail.
             </p>
             <p className="text-lg md:text-2xl mt-4 text-zinc-300 font-light leading-relaxed m-0" style={{ fontFamily: 'var(--font-display)' }}>
@@ -282,9 +310,10 @@ export default function About() {
       </div>
 
       {/* Main Content Grid: Bio Card & Skills Grid */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-auto">
 
-        {/* Left Column: Glassmorphic Bio Card (5 cols) */}
+      {/* <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-auto">
+
+       
         <div className="about-reveal lg:col-span-5 flex justify-center lg:justify-start" style={{ perspective: '1200px' }}>
           <div
             ref={cardRef}
@@ -297,7 +326,7 @@ export default function About() {
               glass-card corner-accents
             "
           >
-            {/* Glow blob */}
+            
             <div
               ref={glowRef}
               aria-hidden="true"
@@ -308,7 +337,6 @@ export default function About() {
               }}
             />
 
-            {/* Holographic shimmer on hover */}
             <div
               aria-hidden="true"
               className="absolute inset-0 z-[2] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
@@ -366,7 +394,7 @@ export default function About() {
           </div>
         </div>
 
-        {/* Right Column: Expertise Grid (7 cols) */}
+    
         <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
           {skills.map((skill, index) => {
             const Icon = skill.icon;
@@ -380,7 +408,7 @@ export default function About() {
                   cursor-pointer
                 "
               >
-                {/* Glowing subtle hover indicator */}
+               
                 <div
                   className="absolute inset-0 rounded-[20px] opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"
                   style={{
@@ -388,7 +416,7 @@ export default function About() {
                   }}
                 />
 
-                {/* Top edge glow line on hover */}
+              
                 <div
                   className="absolute top-0 left-[10%] right-[10%] h-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                   style={{
@@ -439,10 +467,10 @@ export default function About() {
           })}
         </div>
 
-      </div>
+      </div> */}
 
       {/* Footer Line with beautiful mini ribbon */}
-      <div
+      {/* <div
         className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end w-full pt-8 mt-16 gap-6"
         style={{ borderTop: '1px solid rgba(var(--accent-rgb),0.04)' }}
       >
@@ -463,7 +491,7 @@ export default function About() {
         >
           © 2026 Srinivash CByadd
         </span>
-      </div>
+      </div> */}
     </section>
   )
 }

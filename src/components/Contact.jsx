@@ -46,41 +46,93 @@ export default function Contact() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia()
 
+      /* ── DESKTOP ───────────────────────────────────────────────────────── */
+      mm.add('(min-width: 768px)', () => {
+        gsap.from('.contact-header', {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+          },
+          opacity: 0,
+          y: 50,
+          duration: 1,
+          ease: 'power3.out',
+        })
 
-      gsap.from('.contact-header', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: 'power3.out',
+        gsap.from('.contact-form-container', {
+          scrollTrigger: {
+            trigger: '.contact-form-container',
+            start: 'top 85%',
+          },
+          opacity: 0,
+          y: 60,
+          duration: 1,
+          ease: 'power3.out',
+          delay: 0.2,
+        })
+
+        gsap.from('.contact-links', {
+          scrollTrigger: {
+            trigger: '.contact-links',
+            start: 'top 85%',
+          },
+          opacity: 0,
+          y: 60,
+          duration: 1,
+          ease: 'power3.out',
+          delay: 0.3,
+        })
       })
 
-      gsap.from('.contact-form-container', {
-        scrollTrigger: {
-          trigger: '.contact-form-container',
-          start: 'top 85%',
-        },
-        opacity: 0,
-        y: 60,
-        duration: 1,
-        ease: 'power3.out',
-        delay: 0.2,
-      })
+      /* ── MOBILE ────────────────────────────────────────────────────────── */
+      mm.add('(max-width: 767px)', () => {
+        // Header
+        gsap.set('.contact-header', { opacity: 0, y: 40 })
+        gsap.to('.contact-header', {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.contact-header',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        })
 
-      gsap.from('.contact-links', {
-        scrollTrigger: {
-          trigger: '.contact-links',
-          start: 'top 85%',
-        },
-        opacity: 0,
-        y: 60,
-        duration: 1,
-        ease: 'power3.out',
-        delay: 0.3,
+        // Animation / form container
+        gsap.set('.contact-form-container', { opacity: 0, y: 50 })
+        gsap.to('.contact-form-container', {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.contact-form-container',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        })
+
+        // Contact links
+        gsap.set('.contact-links', { opacity: 0, y: 50 })
+        gsap.to('.contact-links', {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          delay: 0.1,
+          scrollTrigger: {
+            trigger: '.contact-links',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        })
       })
     }, sectionRef)
 
@@ -132,7 +184,7 @@ export default function Contact() {
       <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
         {/* Animation */}
         <div className="contact-form-container lg:col-span-3">
-          <div className="rounded-[28px] p-8 md:p-12 glass-card h-full min-h-[400px] flex flex-col items-center justify-center relative overflow-hidden group">
+          <div className="rounded-[28px] p-8 md:p-12 bg-black border border-white/5 h-full min-h-[400px] flex flex-col items-center justify-center relative overflow-hidden group">
             {/* Holographic shimmer */}
             <div
               className="absolute inset-0 rounded-[28px] pointer-events-none opacity-30 z-0"
@@ -147,7 +199,7 @@ export default function Contact() {
             <div 
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] rounded-full z-0 pointer-events-none transition-all duration-700 opacity-50 group-hover:opacity-100 group-hover:scale-110"
               style={{
-                background: `radial-gradient(circle, rgba(${ACCENT_RGB}, 0.15) 0%, transparent 70%)`,
+                background: `radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%)`,
                 filter: 'blur(30px)',
               }}
             />

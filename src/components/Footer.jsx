@@ -16,6 +16,7 @@ const navLinks = [
   { label: 'Experience', href: '#experience' },
   { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
+  { label: '2024 Portfolio', href: 'https://srini-cb-portfolio-2024.vercel.app' },
 ]
 
 const socialLinks = [
@@ -29,15 +30,37 @@ export default function Footer() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.footer-content', {
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 90%',
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.8,
-        ease: 'power3.out',
+      const mm = gsap.matchMedia()
+
+      /* ── DESKTOP ───────────────────────────────────────────────────────── */
+      mm.add('(min-width: 768px)', () => {
+        gsap.from('.footer-content', {
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top 90%',
+          },
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          ease: 'power3.out',
+        })
+      })
+
+      /* ── MOBILE ────────────────────────────────────────────────────────── */
+      mm.add('(max-width: 767px)', () => {
+        gsap.set('.footer-content', { opacity: 0, y: 30 })
+        gsap.to('.footer-content', {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top 92%',
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        })
       })
     }, footerRef)
 

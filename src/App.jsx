@@ -14,9 +14,27 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import BackgroundCanvas from './components/BackgroundCanvas'
 import CinematicOverlay from './components/CinematicOverlay'
+import useScrollReveal from './hooks/useScrollReveal'
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
+
+// GSAP global configurations
+
+
+// Forcefully disable normalizeScroll to clear any poisoned event listeners 
+// from previous hot-reloads that might be intercepting touch events.
+ScrollTrigger.normalizeScroll(false)
+
+// Forcefully strip inline styles that a previous GSAP instance might have permanently 
+// left on the DOM during a hot-reload. (These are what actually lock the scroll).
+if (typeof document !== 'undefined') {
+  document.documentElement.style.touchAction = ''
+  document.documentElement.style.overflow = ''
+  document.body.style.touchAction = ''
+  document.body.style.overflow = ''
+  document.body.style.overscrollBehavior = ''
+}
 
 // Force scroll to top before the page even unloads
 if (typeof window !== 'undefined') {
@@ -29,6 +47,9 @@ if (typeof window !== 'undefined') {
 
 function App() {
   const [loading, setLoading] = useState(true)
+
+  // Mobile-only compositor-thread scroll reveals (replaces GSAP scrub jank)
+  useScrollReveal([loading])
 
   const containerRef = useRef(null)
   const lineRef = useRef(null)
@@ -134,13 +155,13 @@ function App() {
   // Initialize Lenis smooth scroll after loading completes
   useEffect(() => {
     if (loading) return
-    if (window.innerWidth < 768) return // Disable lenis completely on mobile for native touch
+    if (window.innerWidth < 768) return // Disable Lenis on mobile — it hijacks touch events
 
     // Ensure window is at top right before initializing Lenis
     window.scrollTo(0, 0)
 
     const lenis = new Lenis({
-      lerp: 0.08, // Buttery smooth infinite scroll interpolation
+      lerp: 0.08,       // Buttery smooth infinite scroll interpolation
       wheelMultiplier: 1,
       smoothWheel: true,
     })
@@ -165,39 +186,37 @@ function App() {
     }
   }, [loading])
 
-  // Global Smooth Magnetic Snap for all sections (Desktop Only)
+  // Global Smooth Magnetic Snap for all sections (Desktop only)
   useEffect(() => {
     if (loading) return
+    if (window.innerWidth < 768) return // Disable on mobile to prevent rubber-banding with native momentum scroll
     
-    let mm = gsap.matchMedia();
+    const sections = gsap.utils.toArray('section, footer')
     
-    mm.add("(min-width: 768px)", () => {
-      const sections = gsap.utils.toArray('section, footer')
-      
-      let pastProjects = false
+    let pastProjects = false
+    let snapTriggers = []
 
-      sections.forEach((sec) => {
-        if (pastProjects) return
+    sections.forEach((sec) => {
+      if (pastProjects) return
 
-        ScrollTrigger.create({
-          trigger: sec,
-          start: 'top bottom',
-          end: 'top top',
-          snap: {
-            snapTo: [0, 1],
-            duration: { min: 0.4, max: 0.8 }, // Softer, longer duration
-            delay: 0.15,                      // Slight delay so it doesn't aggressively interrupt active scrolling
-            ease: 'sine.inOut'                // Very smooth, non-aggressive ease
-          }
-        })
-
-        if (sec.id === 'projects') {
-          pastProjects = true
+      const st = ScrollTrigger.create({
+        trigger: sec,
+        start: 'top bottom',
+        end: 'top top',
+        snap: {
+          snapTo: [0, 1],
+          duration: { min: 0.4, max: 0.8 },
+          delay: 0.15,
+          ease: 'sine.inOut'
         }
       })
+      if (sec.id === 'projects') {
+        pastProjects = true
+      }
+      snapTriggers.push(st)
     })
 
-    return () => mm.revert()
+    return () => snapTriggers.forEach(st => st.kill())
   }, [loading])
 
   return (

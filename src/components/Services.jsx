@@ -1,7 +1,10 @@
 import { useRef, useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Code2, Palette, Rocket, Monitor, Smartphone, Sparkles } from 'lucide-react'
+import { Code2, Palette, Rocket, Monitor, Smartphone, Sparkles,
+  LayoutDashboard,
+  Cpu,
+  Bot} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -275,58 +278,88 @@ const services = [
   {
     num: '01',
     icon: Monitor,
-    title: 'Web Development',
-    desc: 'Building high-performance, scalable web applications with modern frameworks and clean architecture. From single-page apps to full-stack platforms.',
-    features: ['React / Next.js', 'Full-Stack APIs', 'Performance Optimization', 'Responsive Design'],
+    title: 'Full-Stack Development',
+    desc: 'Building fast, scalable, and production-ready web applications with modern technologies, clean architecture, and exceptional user experiences.',
+    features: [
+      'React / Next.js',
+      'Node.js',
+      'MongoDB / PostgreSQL',
+      'Authentication',
+    ],
     accent: ACCENT,
     accentRgb: ACCENT_RGB,
   },
   {
     num: '02',
-    icon: Sparkles,
-    title: 'Creative Animation',
-    desc: 'Designing fluid, physics-based animations and interactive experiences that captivate users and elevate digital products to award-winning standards.',
-    features: ['GSAP / Framer Motion', 'WebGL / Three.js', 'Scroll Narratives', 'Micro-Interactions'],
+    icon: LayoutDashboard,
+    title: 'Modern SaaS Applications',
+    desc: 'Designing and developing scalable SaaS platforms with intuitive dashboards, secure authentication, and enterprise-grade functionality.',
+    features: [
+      'Admin Dashboards',
+      'CMS Development',
+      'Role-Based Access',
+      'Cloud Deployment',
+    ],
     accent: CYAN,
     accentRgb: CYAN_RGB,
   },
   {
     num: '03',
-    icon: Palette,
-    title: 'UI/UX Design',
-    desc: 'Crafting intuitive, aesthetically refined interfaces that merge pixel-perfect design fidelity with seamless user journeys and interaction patterns.',
-    features: ['Figma Prototyping', 'Design Systems', 'User Research', 'Brand Identity'],
+    icon: Cpu,
+    title: 'Platform Engineering',
+    desc: 'Engineering robust digital platforms that connect APIs, automate workflows, and deliver reliable, scalable business solutions.',
+    features: [
+      'System Architecture',
+      'API Integration',
+      'Workflow Automation',
+      'Real-Time Systems',
+    ],
     accent: ACCENT,
     accentRgb: ACCENT_RGB,
   },
   {
     num: '04',
     icon: Smartphone,
-    title: 'Mobile Experience',
-    desc: 'Developing cross-platform mobile experiences with native-like performance, adaptive layouts, and touch-optimized interactions.',
-    features: ['React Native', 'PWA', 'Adaptive UI', 'Touch Gestures'],
+    title: 'Mobile Applications',
+    desc: 'Developing responsive, cross-platform mobile applications with native-like performance and seamless user experiences.',
+    features: [
+      'React Native',
+      'Android',
+      'PWA',
+      'Firebase',
+    ],
     accent: CYAN,
     accentRgb: CYAN_RGB,
   },
   {
     num: '05',
-    icon: Rocket,
-    title: 'Technical Consulting',
-    desc: 'Providing strategic technical guidance on architecture decisions, performance auditing, code quality, and technology stack selection.',
-    features: ['Architecture Review', 'Code Audits', 'Stack Selection', 'Team Mentoring'],
+    icon: Sparkles,
+    title: 'Interactive Experiences',
+    desc: 'Crafting immersive digital experiences with fluid animations, smooth interactions, and visually engaging interfaces.',
+    features: [
+      'GSAP',
+      'Framer Motion',
+      'Three.js',
+      'Micro-Interactions',
+    ],
     accent: ACCENT,
     accentRgb: ACCENT_RGB,
   },
   {
     num: '06',
-    icon: Code2,
-    title: 'API Development',
-    desc: 'Designing and building robust, well-documented APIs with clean interfaces, proper authentication, and enterprise-grade reliability.',
-    features: ['RESTful / GraphQL', 'Authentication', 'Documentation', 'Microservices'],
+    icon: Bot,
+    title: 'AI Integration',
+    desc: 'Integrating AI capabilities into modern applications to automate workflows, enhance user experiences, and improve productivity.',
+    features: [
+      'LLM Integration',
+      'AI Workflows',
+      'Automation',
+      'Custom AI Solutions',
+    ],
     accent: CYAN,
     accentRgb: CYAN_RGB,
   },
-]
+];
 
 export default function Services() {
   const sectionRef = useRef(null)
@@ -334,32 +367,81 @@ export default function Services() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia()
 
-
-      gsap.from('.services-header', {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-        },
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: 'power3.out',
-      })
-
-      cardsRef.current.forEach((card, i) => {
-        if (!card) return
-        gsap.from(card, {
+      /* ── DESKTOP: staggered card reveal ─────────────────────────────── */
+      mm.add('(min-width: 768px)', () => {
+        gsap.from('.services-header', {
           scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
+            trigger: sectionRef.current,
+            start: 'top 75%',
           },
           opacity: 0,
           y: 50,
-          scale: 0.97,
-          duration: 0.8,
-          delay: i * 0.1,
+          duration: 1,
           ease: 'power3.out',
+        })
+
+        cardsRef.current.forEach((card, i) => {
+          if (!card) return
+          gsap.from(card, {
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+            },
+            opacity: 0,
+            y: 50,
+            scale: 0.97,
+            duration: 0.8,
+            delay: i * 0.1,
+            ease: 'power3.out',
+          })
+        })
+      })
+
+      /* ── MOBILE: per-card scroll-triggered reveal ────────────────────── */
+      mm.add('(max-width: 767px)', () => {
+        // Header: slide up + fade in
+        gsap.fromTo(
+          '.services-header',
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.services-header',
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        )
+
+        // Each card: individual ScrollTrigger so every card fires as it
+        // scrolls into the mobile viewport from below.
+        cardsRef.current.forEach((card, i) => {
+          if (!card) return
+
+          // Set initial hidden state so there's no flash-of-content
+          gsap.set(card, { opacity: 0, y: 60, scale: 0.95 })
+
+          gsap.to(card, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.75,
+            ease: 'power3.out',
+            // Small stagger based on index so paired cards feel sequential
+            delay: (i % 2) * 0.1,
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 90%',
+              toggleActions: 'play none none none',
+              // Prevent double-firing when resizing
+              once: true,
+            },
+          })
         })
       })
     }, sectionRef)
@@ -375,7 +457,7 @@ export default function Services() {
       style={{ borderTop: `1px solid rgba(${ACCENT_RGB}, 0.04)` }}
     >
       {/* Header */}
-      <div className="services-header relative z-10 w-full max-w-7xl mx-auto mb-20 flex flex-col md:flex-row justify-between items-start gap-8">
+      <div className="services-header reveal relative z-10 w-full max-w-7xl mx-auto mb-20 flex flex-col md:flex-row justify-between items-start gap-8">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <span
@@ -407,7 +489,7 @@ export default function Services() {
             <div
               key={i}
               ref={el => cardsRef.current[i] = el}
-              className="group relative rounded-[24px] p-8 glass-card corner-accents cursor-pointer transition-all duration-500 flex flex-col pt-[140px] overflow-hidden"
+              className="reveal group relative rounded-[24px] p-8 glass-card corner-accents cursor-pointer transition-all duration-500 flex flex-col pt-[140px] overflow-hidden"
             >
               {/* Unique Generative Noise Art / Interactive Canvas for each card */}
               <ServiceArtCanvas type={service.num} accentRgb={service.accentRgb} />
