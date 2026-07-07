@@ -305,7 +305,7 @@ function App() {
         <Projects />
         <Experience />
         <Services />
-        <Testimonials />
+        {/* <Testimonials /> */}
         <Contact />
         <Footer />
       </div>
