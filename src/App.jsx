@@ -134,6 +134,7 @@ function App() {
   // Initialize Lenis smooth scroll after loading completes
   useEffect(() => {
     if (loading) return
+    if (window.innerWidth < 768) return // Disable lenis completely on mobile for native touch
 
     // Ensure window is at top right before initializing Lenis
     window.scrollTo(0, 0)
@@ -142,8 +143,6 @@ function App() {
       lerp: 0.08, // Buttery smooth infinite scroll interpolation
       wheelMultiplier: 1,
       smoothWheel: true,
-      syncTouch: true, // Applies smooth scrolling to mobile touch inputs
-      touchMultiplier: 1.5 // Enhances mobile scrolling responsiveness
     })
 
     // Force Lenis to absolute top immediately
@@ -166,11 +165,13 @@ function App() {
     }
   }, [loading])
 
-  // Global Smooth Magnetic Snap for all sections
+  // Global Smooth Magnetic Snap for all sections (Desktop Only)
   useEffect(() => {
     if (loading) return
     
-    const ctx = gsap.context(() => {
+    let mm = gsap.matchMedia();
+    
+    mm.add("(min-width: 768px)", () => {
       const sections = gsap.utils.toArray('section, footer')
       
       let pastProjects = false
@@ -196,7 +197,7 @@ function App() {
       })
     })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [loading])
 
   return (
