@@ -109,7 +109,7 @@ function App() {
       opacity: 0,
       y: 10,
       duration: 0.4,
-      delay: 0.5, 
+      delay: 2.5, // Increased delay to show loading screen longer
       ease: 'power2.in'
     })
     // Move logo to absolute center vertically since text is gone (visual polish)
@@ -263,21 +263,31 @@ function App() {
               className="w-20 h-20 object-contain drop-shadow-2xl" 
             />
 
-            {/* Logo Text */}
-            <div
-              ref={logoTextRef}
-              className="text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase text-center"
-              style={{
-                fontFamily: "'Space Grotesk', sans-serif",
-                background: 'linear-gradient(135deg, #ff003c, #ff3366)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                textShadow: 'none',
-                filter: 'drop-shadow(0 0 12px rgba(255,0,60,0.3))',
-              }}
-            >
-              CB PORTFOLIO
+            {/* Logo Text & Mobile Warning */}
+            <div ref={logoTextRef} className="flex flex-col items-center gap-3">
+              <div
+                className="text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase text-center"
+                style={{
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  background: 'linear-gradient(135deg, #ff003c, #ff3366)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  textShadow: 'none',
+                  filter: 'drop-shadow(0 0 12px rgba(255,0,60,0.3))',
+                }}
+              >
+                CB PORTFOLIO
+              </div>
+              
+              <div className="md:hidden text-center font-mono max-w-[280px]">
+                <p className="text-[10px] text-zinc-400 leading-relaxed mb-1">
+                  According to Your Mobile you Can Experience Lag to Render this App
+                </p>
+                <p className="text-[11px] font-bold text-[#ff003c] tracking-widest uppercase">
+                  Use PC for Best Experience
+                </p>
+              </div>
             </div>
           </div>
         </div>
