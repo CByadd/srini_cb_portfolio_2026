@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useLayoutEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RedMatrix from './RedMatrix'
@@ -9,7 +9,7 @@ export default function Quote() {
   const sectionRef = useRef(null)
   const textRef = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       // 1. Enter Animation - text rises and fades in
       //    Using fromTo so it never gets stuck invisible
@@ -31,10 +31,11 @@ export default function Quote() {
       )
 
       // 2. Pin and Color Fill (Scrubbed with Scroll)
+      const isMobile = window.innerWidth < 768;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'center center',
+          start: isMobile ? 'top top' : 'center center',
           end: '+=150%', // Pins for 1.5x viewport height (1x for wipe, 0.5x for holding)
           pin: true,
           scrub: true,

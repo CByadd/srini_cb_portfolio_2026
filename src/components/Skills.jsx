@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useEffect, useState, useLayoutEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import portfolioData from '../data/portfolioData.json'
@@ -724,10 +724,8 @@ export default function Skills() {
   }, [activeCategoryIndex])
 
   // Setup GSAP
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-
-
       const totalPanels = categories.length
       
       const pauseDuration = 0.3 // Shorter pause duration at the end
@@ -735,9 +733,8 @@ export default function Skills() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "center center",
+          start: isMobile ? "top top" : "center center",
           pin: true,
-          anticipatePin: 1,
           scrub: 0.02, // Near instant scrub delay so visual panels snap instantly
           snap: { 
             snapTo: "labels",
@@ -762,6 +759,8 @@ export default function Skills() {
       })
       
       // Build the timeline with explicit labels for rock-solid snapping
+      gsap.set(trackRef.current, { x: 0 })
+      
       for (let i = 0; i < totalPanels; i++) {
         tl.addLabel(`panel-${i}`, i)
         if (i < totalPanels - 1) {
@@ -793,7 +792,7 @@ export default function Skills() {
     <section 
       id="skills" 
       ref={sectionRef} 
-      className="relative h-[100svh] w-full bg-black flex items-center z-20"
+      className="relative h-[100dvh] w-full bg-black flex items-center z-20"
       style={{ overflow: 'hidden', boxShadow: '0 -20vh 0 0 black, 0 20vh 0 0 black' }}
     >
       {/* Header fixed to the top left of the pinned section */}
@@ -839,11 +838,11 @@ export default function Skills() {
           return (
             <div 
               key={idx} 
-              className="skill-panel w-screen h-[100svh] flex-shrink-0 flex items-start md:items-center justify-center px-6 md:px-24 pointer-events-none"
+              className="skill-panel w-screen h-[100dvh] flex-shrink-0 flex items-start md:items-center justify-center px-6 md:px-24 pointer-events-none"
             >
               {/* Mobile: column layout — particle sits top via canvas, text content bottom half */}
               {/* Desktop: row layout — text left, particle right */}
-              <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-end md:justify-between gap-4 md:gap-12 h-full pb-8 md:pt-0 md:pb-0 md:py-24">
+              <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-end md:justify-between gap-4 md:gap-12 h-full pb-10 md:pt-0 md:pb-0 md:py-24">
                 
                 {/* Text & Skills Data */}
                 <div className="w-full md:w-1/2 flex flex-col justify-end md:justify-center z-10 relative pointer-events-auto pb-4 md:pb-0 md:pt-28 mt-auto md:mt-0">

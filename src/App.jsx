@@ -155,6 +155,13 @@ function App() {
   // Initialize Lenis smooth scroll after loading completes
   useEffect(() => {
     if (loading) return
+
+    // Always refresh triggers once loading is done, regardless of device
+    // This fixes the bug where mobile triggers were stuck at the scaled-down loading state!
+    setTimeout(() => {
+      ScrollTrigger.refresh()
+    }, 100)
+
     if (window.innerWidth < 768) return // Disable Lenis on mobile — it hijacks touch events
 
     // Ensure window is at top right before initializing Lenis
@@ -176,9 +183,6 @@ function App() {
     })
 
     gsap.ticker.lagSmoothing(0)
-    
-    // Refresh ScrollTrigger to recalculate pin positions based on current viewport
-    ScrollTrigger.refresh()
 
     return () => {
       lenis.destroy()
